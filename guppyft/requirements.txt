@@ -1,0 +1,4 @@
+# Quantinuum Nexus Developer Platform v26.2 (requires Python 3.12+).
+# Installs guppyft 0.7.x, guppylang 1.2.x, selene-sim 0.3.x, hugr 0.18.x, tket 0.15.x, zixy 0.4.x.
+quantinuum-nexus~=26.2.0
+

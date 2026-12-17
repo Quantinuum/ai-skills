@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local secrets and Nexus data
+.env
+.env.*
+!.env.example
+.qnx/
+*.token
+
+# Local results and build artifacts
+*.hugr
+*.bc
+*.ll
+results/
+artifacts/
+

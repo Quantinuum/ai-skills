@@ -1,0 +1,4 @@
+quantinuum-nexus~=26.2.0
+# Optional extras for Qiskit/QASM or pytket-qir examples (09, 10):
+# qnexus[qiskit]
+# pytket-qir

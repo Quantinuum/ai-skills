@@ -1,0 +1,4348 @@
+{
+  "revision": "4f7fc69dd0f10f4cbad8a1d1648fe852d554e064",
+  "source_sha256": "eca49b0fec54c9001a38e4623ff4e4a48383efcc09ec0bb4af739b1182cb1803",
+  "scope": "public top-level definitions, public methods and fields, explicit __all__ exports",
+  "definition_count": 316,
+  "export_count": 233,
+  "definitions": [
+    {
+      "symbol": "guppyalgos.algorithms.amplitude_amplification.qae.prepare_and_measure.prepare_and_measure_once",
+      "source": "guppyalgos/algorithms/amplitude_amplification/qae/prepare_and_measure.py",
+      "line": 26,
+      "kind": "function",
+      "signature": "prepare_and_measure_once[n: nat](state_prep: Callable[[array[qubit, n], qubit], None]) -> bool"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.amplitude_amplification.qae.prepare_and_measure.prepare_and_measure",
+      "source": "guppyalgos/algorithms/amplitude_amplification/qae/prepare_and_measure.py",
+      "line": 56,
+      "kind": "function",
+      "signature": "prepare_and_measure[n: nat](state_prep: Callable[[array[qubit, n], qubit], None], repeat: nat) -> float"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu.LCU",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu.py",
+      "line": 10,
+      "kind": "class",
+      "signature": "LCU",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, prep_register: PrepRegs, state_register: TargetRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "prepare: Function[[PrepRegs], None]",
+        "select: Function[[PrepRegs, TargetRegs], None]",
+        "unprepare: Function[[PrepRegs], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu.LCUCntrl",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu.py",
+      "line": 70,
+      "kind": "class",
+      "signature": "LCUCntrl",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, controls: ControlRegs, prep_register: PrepRegs, target_registers: TargetRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "prepare: Function[[PrepRegs], None]",
+        "cntrl_select: Function[[ControlRegs, PrepRegs, TargetRegs], None]",
+        "unprepare: Function[[PrepRegs], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.LCUData",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 27,
+      "kind": "class",
+      "signature": "LCUData",
+      "methods": [
+        {
+          "name": "amplitudes",
+          "kind": "property",
+          "signature": "amplitudes(self) -> NDArray[np.float64]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "from_hamiltonian",
+          "kind": "classmethod",
+          "signature": "from_hamiltonian(cls, ham_op: zqp.RealTermSum | zqp.ComplexTermSum) -> LCUData",
+          "decorators": [
+            "classmethod"
+          ]
+        }
+      ],
+      "fields": [
+        "n_state_qubits: int",
+        "n_terms: int",
+        "n_prep_qubits: int",
+        "pauli_strings: list[zqp.String]",
+        "coeffs: list[float | complex]",
+        "coefficient_phases: list[float]",
+        "l1_norm: float"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.select_with_cntrl_paulis",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 66,
+      "kind": "function",
+      "signature": "select_with_cntrl_paulis[n_state_q: nat](pauli_strings_le: list, coefficient_phases: list[float], n_state_qubits: int, n_terms: int) -> GuppyFunctionDefinition[[array[qubit, 1], array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.get_doubly_cntrl_paulis",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 117,
+      "kind": "function",
+      "signature": "get_doubly_cntrl_paulis[n_state_q: nat](pauli_string: zqp.String, size: int, phase: float=0.0) -> GuppyFunctionDefinition[[qubit, qubit, array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.select_with_doubly_cntrl_paulis",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 169,
+      "kind": "function",
+      "signature": "select_with_doubly_cntrl_paulis[n_state_q: nat](pauli_strings_le: list, coefficient_phases: list[float], n_state_qubits: int, n_terms: int) -> GuppyFunctionDefinition[[array[qubit, 2], array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.build_single_cntrl_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 221,
+      "kind": "function",
+      "signature": "build_single_cntrl_select[n_state_q: nat](data: LCUData) -> GuppyFunctionDefinition[[array[qubit, 1], array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.build_cntrl_single_cntrl_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 237,
+      "kind": "function",
+      "signature": "build_cntrl_single_cntrl_select[n_state_q: nat](data: LCUData) -> GuppyFunctionDefinition[[qubit, array[qubit, 1], array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.build_double_cntrl_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 278,
+      "kind": "function",
+      "signature": "build_double_cntrl_select[n_state_q: nat](data: LCUData) -> GuppyFunctionDefinition[[array[qubit, 2], array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.build_unary_iteration_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 296,
+      "kind": "function",
+      "signature": "build_unary_iteration_select[n_prep_q: nat, n_state_q: nat](data: LCUData, comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=toffoli, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=toffoli) -> GuppyFunctionDefinition[[array[qubit, n_prep_q], array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.lcu_helpers.build_cntrl_unary_iteration_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/lcu_helpers.py",
+      "line": 341,
+      "kind": "function",
+      "signature": "build_cntrl_unary_iteration_select[n_prep_q: nat, n_state_q: nat](data: LCUData, comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=toffoli, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=toffoli) -> GuppyFunctionDefinition[[qubit, array[qubit, n_prep_q], array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.qsvt.qsvt.QSVT",
+      "source": "guppyalgos/algorithms/block_encoding/qsvt/qsvt.py",
+      "line": 17,
+      "kind": "class",
+      "signature": "QSVT",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, signal: qubit, prep_qreg: array[qubit, n_prep], select_qreg: TargetRegs) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        }
+      ],
+      "fields": [
+        "lcu: LCU[array[qubit, n_prep], TargetRegs]",
+        "lcu_dagger: LCU[array[qubit, n_prep], TargetRegs]",
+        "phases: frozenarray[float, n_phases]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.qubitization.qubitization.Qubitization",
+      "source": "guppyalgos/algorithms/block_encoding/qubitization/qubitization.py",
+      "line": 23,
+      "kind": "class",
+      "signature": "Qubitization",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, prep_register: array[qubit, n_prep_q], target_registers: TargetRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "power",
+          "kind": "method",
+          "signature": "power(self, prep_register: array[qubit, n_prep_q], target_registers: TargetRegs, power: nat @ comptime) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "block_encoding: LCU[array[qubit, n_prep_q], TargetRegs]",
+        "reflection: Reflection[n_prep_q, n_ctrl_q]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.qubitization.qubitization.QubitizationCntrl",
+      "source": "guppyalgos/algorithms/block_encoding/qubitization/qubitization.py",
+      "line": 104,
+      "kind": "class",
+      "signature": "QubitizationCntrl",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, control: qubit, prep_register: array[qubit, n_prep_q], target_registers: TargetRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "power",
+          "kind": "method",
+          "signature": "power(self, control: qubit, prep_register: array[qubit, n_prep_q], target_registers: TargetRegs, power: nat @ comptime) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "cntrl_block_encoding: LCUCntrl[qubit, array[qubit, n_prep_q], TargetRegs]",
+        "controlled_reflection: ReflectionCntrl[n_prep_q]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.THCParameters",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 12,
+      "kind": "class",
+      "signature": "THCParameters",
+      "methods": [],
+      "fields": [
+        "one_body_coefficients: NDArray[np.float64]",
+        "two_body_coefficients: NDArray[np.float64]",
+        "one_body_rotations: NDArray[np.float64]",
+        "two_body_rotations: NDArray[np.float64]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.THCPreparedTerm",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 32,
+      "kind": "class",
+      "signature": "THCPreparedTerm",
+      "methods": [
+        {
+          "name": "is_one_body",
+          "kind": "property",
+          "signature": "is_one_body(self) -> bool",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "fields": [
+        "mu: int",
+        "nu: int | None",
+        "coefficient: float"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.generate_thc_parameters",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 53,
+      "kind": "function",
+      "signature": "generate_thc_parameters(n_orbitals: int, thc_rank: int, *, seed: int=7) -> THCParameters"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.build_thc_alias_terms",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 84,
+      "kind": "function",
+      "signature": "build_thc_alias_terms(parameters: THCParameters) -> list[THCPreparedTerm]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.encode_givens_rotations",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 116,
+      "kind": "function",
+      "signature": "encode_givens_rotations(rotations: NDArray[np.float64], precision_bits: int, n_indices: int) -> list[list[list[bool]]]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.encode_combined_givens_rotations",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 137,
+      "kind": "function",
+      "signature": "encode_combined_givens_rotations(two_body_rotations: NDArray[np.float64], one_body_rotations: NDArray[np.float64], precision_bits: int, n_index_qubits: int) -> list[list[list[bool]]]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.build_select_data",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 188,
+      "kind": "function",
+      "signature": "build_select_data(terms: list[THCPreparedTerm], n_index_qubits: int, one_body_sentinel: int) -> list[list[bool]]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_helpers.validate_thc_parameters",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_helpers.py",
+      "line": 214,
+      "kind": "function",
+      "signature": "validate_thc_parameters(parameters: THCParameters) -> tuple[int, int]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_lcu.THCData",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_lcu.py",
+      "line": 31,
+      "kind": "class",
+      "signature": "THCData",
+      "methods": [],
+      "fields": [
+        "alias_probabilities: npt.NDArray[np.float64]",
+        "alias_precision: float",
+        "select_data_loader: GuppyFunctionDefinition",
+        "qrom_1_and_2_body: GuppyFunctionDefinition",
+        "qrom_2_body: GuppyFunctionDefinition",
+        "n_alias_qubits: int",
+        "n_index_qubits: int",
+        "n_keep_qubits: int",
+        "n_modes: int",
+        "n_givens: int",
+        "rotation_precision_bits: int"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_lcu.load_select_registers",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_lcu.py",
+      "line": 60,
+      "kind": "function",
+      "signature": "load_select_registers[n_alias_q: nat, n_index_q: nat, n_select_data: nat](select_data_loader: Function[[array[qubit, n_alias_q], array[qubit, n_select_data]], None], alias_index: array[qubit, n_alias_q], select_regs: SelectTHCCntrlRegs[n_index_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_lcu.build_thc_lcu_data",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_lcu.py",
+      "line": 117,
+      "kind": "function",
+      "signature": "build_thc_lcu_data(parameters: THCParameters, *, rotation_precision_bits: int, alias_precision_bits: int) -> THCData"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_select.SelectTHCCntrlRegs",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_select.py",
+      "line": 44,
+      "kind": "class",
+      "signature": "SelectTHCCntrlRegs",
+      "methods": [],
+      "fields": [
+        "one_body_flag: qubit",
+        "coefficient_sign: qubit",
+        "first_index_qreg: array[qubit, n_index_q]",
+        "second_index_qreg: array[qubit, n_index_q]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_select.THCWalkTargetRegs",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_select.py",
+      "line": 67,
+      "kind": "class",
+      "signature": "THCWalkTargetRegs",
+      "methods": [],
+      "fields": [
+        "spin_up: array[qubit, n_modes]",
+        "spin_down: array[qubit, n_modes]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.thc_select.SelectTHCCntrl",
+      "source": "guppyalgos/algorithms/block_encoding/thc/thc_select.py",
+      "line": 81,
+      "kind": "class",
+      "signature": "SelectTHCCntrl",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, control: qubit, prep_register: SelectTHCCntrlRegs[n_index_q], target_registers: THCWalkTargetRegs[n_modes]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "combined_qrom_compute: Function[[array[qubit, n_combined_index_q], array[array[qubit, n_data_q], n_givens]], None]",
+        "two_body_qrom_compute: Function[[array[qubit, n_index_q], array[array[qubit, n_data_q], n_givens]], None]",
+        "cascade: Cascade",
+        "equality_cnx: Function[[array[qubit, n_index_q], qubit], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.canonical_phase_estimation.qpe",
+      "source": "guppyalgos/algorithms/phase_estimation/canonical_phase_estimation.py",
+      "line": 17,
+      "kind": "function",
+      "signature": "qpe[n_q_a: nat, UnitaryRegs](phase_reg: array[qubit, n_q_a], unitary_regs: UnitaryRegs, power_oracle: Function[[qubit, UnitaryRegs, int], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.canonical_phase_estimation.iqpe",
+      "source": "guppyalgos/algorithms/phase_estimation/canonical_phase_estimation.py",
+      "line": 47,
+      "kind": "function",
+      "signature": "iqpe[n_q_a: nat, UnitaryRegs](phase_reg: array[qubit, n_q_a], unitary_regs: UnitaryRegs, inverse_power_oracle: Function[[qubit, UnitaryRegs, int], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.hadamard_test.hadamard_test",
+      "source": "guppyalgos/algorithms/phase_estimation/hadamard_test.py",
+      "line": 13,
+      "kind": "function",
+      "signature": "hadamard_test[UnitaryRegs](ancilla: qubit, unitary_regs: UnitaryRegs, controlled_unitary: Function[[qubit, UnitaryRegs], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.qubitized_phase_estimation.QubitizationRegs",
+      "source": "guppyalgos/algorithms/phase_estimation/qubitized_phase_estimation.py",
+      "line": 11,
+      "kind": "class",
+      "signature": "QubitizationRegs",
+      "methods": [],
+      "fields": [
+        "prep: array[qubit, n_prep_q]",
+        "target: TargetRegs"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.qubitized_phase_estimation.qubitized_power_oracle",
+      "source": "guppyalgos/algorithms/phase_estimation/qubitized_phase_estimation.py",
+      "line": 20,
+      "kind": "function",
+      "signature": "qubitized_power_oracle[n_prep_q: nat, n_target_q: nat](control: qubit, regs: QubitizationRegs[n_prep_q, array[qubit, n_target_q]], power: int, cntrl_walk: Function[[qubit, array[qubit, n_prep_q], array[qubit, n_target_q]], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.accumulator.accumulator_unary_iteration.accumulator_unary_iteration",
+      "source": "guppyalgos/algorithms/select/accumulator/accumulator_unary_iteration.py",
+      "line": 26,
+      "kind": "function",
+      "signature": "accumulator_unary_iteration[n_s_q: nat, n_index_qubits: nat, n_index_elements: nat, CompAND: Callable[[qubit, qubit, qubit], None], UncompAND: Callable[[qubit, qubit, qubit], None], ControlledOp: Callable[[qubit, array[qubit, n_s_q]], None]](controlled_ops: array[ControlledOp, n_index_elements], comp_and_op: CompAND, uncomp_and_op: UncompAND, index_qreg: array[qubit, n_index_qubits], state_qreg: array[qubit, n_s_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.accumulator.accumulator_unary_iteration.guarded_accumulator_unary_iteration",
+      "source": "guppyalgos/algorithms/select/accumulator/accumulator_unary_iteration.py",
+      "line": 375,
+      "kind": "function",
+      "signature": "guarded_accumulator_unary_iteration[n_s_q: nat, n_index_qubits: nat, n_index_elements: nat, CompAND: Callable[[qubit, qubit, qubit], None], UncompAND: Callable[[qubit, qubit, qubit], None], ControlledOp: Callable[[qubit, array[qubit, n_s_q]], None]](controlled_ops: array[ControlledOp, n_index_elements], comp_and_op: CompAND, uncomp_and_op: UncompAND, index_qreg: array[qubit, n_index_qubits], state_qreg: array[qubit, n_s_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.pauli_select.pauli_select_unary_iteration",
+      "source": "guppyalgos/algorithms/select/pauli_select.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "pauli_select_unary_iteration[n_i_q: nat, n_s_q: nat](pauli_strings: zqp.Strings, n_state_qubits: int, comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_compute, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_uncompute) -> GuppyFunctionDefinition[[array[qubit, n_i_q], array[qubit, n_s_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.qrom.controlled_qrom_unary_iteration.cntrl_qrom_unary_iteration",
+      "source": "guppyalgos/algorithms/select/qrom/controlled_qrom_unary_iteration.py",
+      "line": 19,
+      "kind": "function",
+      "signature": "cntrl_qrom_unary_iteration[Data, TargetRegs, n_i_q: nat](data_input: list[Data], fanout_op: GuppyFunctionDefinition=fanout_basic, comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_compute, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_uncompute, fanout_from_data_fn: Callable[[Data, GuppyFunctionDefinition], GuppyFunctionDefinition[[qubit, TargetRegs], None]]=fanout_from_data) -> GuppyFunctionDefinition[[qubit, array[qubit, n_i_q], TargetRegs], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.qrom.qrom_unary_iteration.qrom_unary_iteration",
+      "source": "guppyalgos/algorithms/select/qrom/qrom_unary_iteration.py",
+      "line": 24,
+      "kind": "function",
+      "signature": "qrom_unary_iteration[Data, TargetRegs, n_i_q: nat](data_input: list[Data], fanout_op: GuppyFunctionDefinition=fanout_basic, comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_compute, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_uncompute, fanout_from_data_fn: Callable[[Data, GuppyFunctionDefinition], GuppyFunctionDefinition[[qubit, TargetRegs], None]]=fanout_from_data) -> GuppyFunctionDefinition[[array[qubit, n_i_q], TargetRegs], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.qrom.qrom_unary_iteration.qrom_measure_uncompute",
+      "source": "guppyalgos/algorithms/select/qrom/qrom_unary_iteration.py",
+      "line": 100,
+      "kind": "function",
+      "signature": "qrom_measure_uncompute[n_s_q: nat, n_i_q: nat](data_input: list[list[bool]], comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_compute, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_uncompute) -> GuppyFunctionDefinition[[array[qubit, n_i_q], array[qubit, n_s_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_rotator.SelectRotator",
+      "source": "guppyalgos/algorithms/select/select_rotator.py",
+      "line": 14,
+      "kind": "class",
+      "signature": "SelectRotator",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, index_regs: IndexRegs, data_qregs: TargetRegs, control_regs: ControlRegs, rotation_regs: RotationTargetRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "qrom_rotations: QROMRotations[IndexRegs, TargetRegs, RotationTargetRegs, ComputeRotator]",
+        "pauli_action: Function[[ControlRegs, RotationTargetRegs], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.get_index_bools",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 20,
+      "kind": "function",
+      "signature": "get_index_bools(n_index_qubits: int, n_index_elements: int, index_fn: Callable[[int, int], list[bool]]) -> list[list[bool]]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.msb_diff_depths",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 41,
+      "kind": "function",
+      "signature": "msb_diff_depths(bools: list[list[bool]]) -> list[int]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.compute_cascade",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 74,
+      "kind": "function",
+      "signature": "compute_cascade[n_i_q: nat, n_w_q: nat](comp_and_op: Callable[[qubit, qubit, qubit], None], max_cascade_depth: int, msb_diff_depth: int, bools: array[bool, n_i_q], index_qreg: array[qubit, n_i_q], work_qreg: array[qubit, n_w_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.adjacent_and",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 140,
+      "kind": "function",
+      "signature": "adjacent_and[n_w_q: nat, n_i_q: nat](msb_diff_depth: int, index_qreg: array[qubit, n_i_q], work_qreg: array[qubit, n_w_q], bools: array[bool, n_i_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.uncompute_cascade",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 178,
+      "kind": "function",
+      "signature": "uncompute_cascade[n_i_q: nat, n_w_q: nat](next_msb_diff_depth: int, current_cascade_depth: int, bools: array[bool, n_i_q], index_qreg: array[qubit, n_i_q], work_qreg: array[qubit, n_w_q], uncomp_and_op: Callable[[qubit, qubit, qubit], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.select_unary_iteration",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 271,
+      "kind": "function",
+      "signature": "select_unary_iteration[TargetRegs, n_index_el: nat, n_index_qubits: nat, CompAND: Callable[[qubit, qubit, qubit], None], UncompAND: Callable[[qubit, qubit, qubit], None]](controlled_ops: array[Callable[[qubit, TargetRegs], None], n_index_el], comp_and_op: CompAND, uncomp_and_op: UncompAND, index_qreg: array[qubit, n_index_qubits], state_qreg: TargetRegs) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.cntrl_select_unary_iteration",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 418,
+      "kind": "function",
+      "signature": "cntrl_select_unary_iteration[TargetRegs, n_index_qubits: nat, n_index_elements: nat, CompAND: Callable[[qubit, qubit, qubit], None], UncompAND: Callable[[qubit, qubit, qubit], None]](controlled_ops: array[Callable[[qubit, TargetRegs], None], n_index_elements], comp_and_op: CompAND, uncomp_and_op: UncompAND, control: qubit, index_qreg: array[qubit, n_index_qubits], state_qreg: TargetRegs) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.compute_cntrl_cascade",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 527,
+      "kind": "function",
+      "signature": "compute_cntrl_cascade[n_i_q: nat, n_w_q: nat](comp_and_op: Callable[[qubit, qubit, qubit], None], max_cascade_depth: int, msb_diff_depth: int, bools: array[bool, n_i_q], control_q: qubit, index_qreg: array[qubit, n_i_q], work_qreg: array[qubit, n_w_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.cntrl_adjacent_and",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 597,
+      "kind": "function",
+      "signature": "cntrl_adjacent_and[n_w_q: nat](msb_diff_depth: int, control_q: qubit, work_qreg: array[qubit, n_w_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.uncompute_cntrl_cascade",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 631,
+      "kind": "function",
+      "signature": "uncompute_cntrl_cascade[n_i_q: nat, n_w_q: nat](next_msb_diff_depth: int, current_cascade_depth: int, bools: array[bool, n_i_q], control_q: qubit, index_qreg: array[qubit, n_i_q], work_qreg: array[qubit, n_w_q], uncomp_and_op: Callable[[qubit, qubit, qubit], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.build_select_unary_from_data",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 698,
+      "kind": "function",
+      "signature": "build_select_unary_from_data[Data, TargetRegs, n_i_q: nat](data_input: list[Data], data_to_ctrl_op: Callable[[Data], GuppyFunctionDefinition[[qubit, TargetRegs], None]], comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_compute, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_uncompute) -> GuppyFunctionDefinition[[array[qubit, n_i_q], TargetRegs], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration.build_cntrl_select_unary_from_data",
+      "source": "guppyalgos/algorithms/select/select_unary_iteration.py",
+      "line": 768,
+      "kind": "function",
+      "signature": "build_cntrl_select_unary_from_data[Data, TargetRegs, n_i_q: nat](data_input: list[Data], data_to_ctrl_op: Callable[[Data], GuppyFunctionDefinition[[qubit, TargetRegs], None]], comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_compute, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_uncompute) -> GuppyFunctionDefinition[[qubit, array[qubit, n_i_q], TargetRegs], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.selectswap.selectswap.selectswap",
+      "source": "guppyalgos/algorithms/select/selectswap/selectswap.py",
+      "line": 21,
+      "kind": "function",
+      "signature": "selectswap[TargetRegs, n_i_q: nat, n_j_q: nat](data_inputs: list[list[bool]], n_target_registers: int, fanout_op: GuppyFunctionDefinition=fanout_basic, comp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_compute, uncomp_and_op: GuppyFunctionDefinition[[qubit, qubit, qubit], None]=temp_and_uncompute, fanout_from_data_fn: Callable[[list[list[bool]], GuppyFunctionDefinition], GuppyFunctionDefinition[[qubit, TargetRegs], None]]=fanout_from_data, uncompute: bool=False) -> GuppyFunctionDefinition"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_prep.UniformWithDagger",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_prep.py",
+      "line": 55,
+      "kind": "class",
+      "signature": "UniformWithDagger",
+      "methods": [],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_prep.AliasSamplingRegs",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_prep.py",
+      "line": 64,
+      "kind": "class",
+      "signature": "AliasSamplingRegs",
+      "methods": [],
+      "fields": [
+        "index: array[qubit, n_index_q]",
+        "alternative: array[qubit, n_index_q]",
+        "keep: array[qubit, n_keep_q]",
+        "comparison: array[qubit, n_keep_q]",
+        "comparison_result: qubit"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_prep.alias_samp_prep",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_prep.py",
+      "line": 83,
+      "kind": "function",
+      "signature": "alias_samp_prep[n: nat, n_prob_bits: nat](prob_dist: npt.NDArray[np.float64], precision: float, uniform_state_prep_box: UniformWithDagger=uniform_state, compare_box: GuppyFunctionDefinition[[array[qubit, n_prob_bits], array[qubit, n_prob_bits], qubit], None]=comparator_ripple_cuccaro, fanout_op: GuppyFunctionDefinition=fanout_basic) -> GuppyFunctionDefinition[[array[qubit, n], array[qubit, n], array[qubit, n_prob_bits], array[qubit, n_prob_bits], qubit, bool], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_prep.discard_alias_sampling_garbage",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_prep.py",
+      "line": 220,
+      "kind": "function",
+      "signature": "discard_alias_sampling_garbage[n_index_q: nat, n_keep_q: nat](index: array[qubit, n_index_q] @ owned, alternative: array[qubit, n_index_q] @ owned, keep: array[qubit, n_keep_q] @ owned, comparison: array[qubit, n_keep_q] @ owned, comparison_result: qubit @ owned) -> array[qubit, n_index_q]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_prep.qrom_bitstrings_from_alias_table",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_prep.py",
+      "line": 254,
+      "kind": "function",
+      "signature": "qrom_bitstrings_from_alias_table(alias_table: Aliaser, precision: float) -> list[tuple[list[bool], list[bool]]]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_prep.build_alias_fanout",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_prep.py",
+      "line": 291,
+      "kind": "function",
+      "signature": "build_alias_fanout[n_alt: nat, n_keep: nat](alias_bitstrings: tuple[list[bool], list[bool]], fanout_op: GuppyFunctionDefinition=fanout_basic) -> GuppyFunctionDefinition[[qubit, AltAndKeep[n_alt, n_keep]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_table.Aliaser",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_table.py",
+      "line": 11,
+      "kind": "class",
+      "signature": "Aliaser",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self, probs: npt.NDArray[np.float64], n_precision_bits: int) -> None",
+          "decorators": []
+        },
+        {
+          "name": "draw",
+          "kind": "method",
+          "signature": "draw(self, n: int) -> npt.NDArray[np.int64]",
+          "decorators": []
+        },
+        {
+          "name": "get_indices_with_no_alternative",
+          "kind": "method",
+          "signature": "get_indices_with_no_alternative(self) -> npt.NDArray[np.int64]",
+          "decorators": []
+        },
+        {
+          "name": "probability_dist_from_table",
+          "kind": "method",
+          "signature": "probability_dist_from_table(self) -> npt.NDArray[np.float64]",
+          "decorators": []
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_table.discretize_distribution",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/alias_table.py",
+      "line": 97,
+      "kind": "function",
+      "signature": "discretize_distribution(dist: npt.NDArray[np.float64], n_bits: int) -> npt.NDArray[np.float64]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.diagonal.walsh.fast_walsh_hadamard_transform",
+      "source": "guppyalgos/algorithms/state_preparation/diagonal/walsh.py",
+      "line": 26,
+      "kind": "function",
+      "signature": "fast_walsh_hadamard_transform(phases: np.ndarray) -> np.ndarray"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.diagonal.walsh.diagonal_unitary_walsh",
+      "source": "guppyalgos/algorithms/state_preparation/diagonal/walsh.py",
+      "line": 66,
+      "kind": "function",
+      "signature": "diagonal_unitary_walsh(diagonal: np.ndarray, truncation_threshold: float=1e-10) -> GuppyFunctionDefinition[[array[qubit, ...]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.multiplexor_prep.multiplexor_prep",
+      "source": "guppyalgos/algorithms/state_preparation/multiplexor_prep.py",
+      "line": 150,
+      "kind": "function",
+      "signature": "multiplexor_prep[n: nat](state: Sequence[complex] | np.ndarray) -> GuppyFunctionDefinition[[array[qubit, n]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.ham_sim_trotter.ham_sim_trotter",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/ham_sim_trotter.py",
+      "line": 9,
+      "kind": "function",
+      "signature": "ham_sim_trotter[n_state_q: nat](trotter_step: GuppyFunctionDefinition[[array[qubit, n_state_q], float], None], n_steps: int, time_step: float, n_state_qubits: int) -> GuppyFunctionDefinition[[array[qubit, n_state_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_first_order.trotter_first_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_first_order.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "trotter_first_order[n_state_q: nat](hamiltonian: zqp.RealTermSum, n_state_qubits: int | None=None, cx_ladder: type[Ladder]=CXLadderLog, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[array[qubit, n_state_q], float], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_first_order.cntrl_trotter_first_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_first_order.py",
+      "line": 72,
+      "kind": "function",
+      "signature": "cntrl_trotter_first_order[n_state_q: nat](hamiltonian: zqp.RealTermSum, n_state_qubits: int | None=None, cx_ladder: type[Ladder]=CXLadderLog, controlled_rz_method: GuppyFunctionDefinition[[qubit, qubit, angle], None]=crz, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[qubit, array[qubit, n_state_q], float], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_higher_order.scale_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_higher_order.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "scale_sequence(sequence: list[tuple[int, float]], factor: float) -> list[tuple[int, float]]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_higher_order.suzuki_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_higher_order.py",
+      "line": 33,
+      "kind": "function",
+      "signature": "suzuki_sequence(n_terms: int, order: int) -> list[tuple[int, float]]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_higher_order.trotter_higher_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_higher_order.py",
+      "line": 50,
+      "kind": "function",
+      "signature": "trotter_higher_order[n_state_q: nat](hamiltonian: zqp.RealTermSum, n_state_qubits: int, order: int, cx_ladder: type[Ladder]=CXLadderLog, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[array[qubit, n_state_q], float], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_higher_order.cntrl_trotter_higher_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_higher_order.py",
+      "line": 106,
+      "kind": "function",
+      "signature": "cntrl_trotter_higher_order[n_state_q: nat](hamiltonian: zqp.RealTermSum, n_state_qubits: int, order: int, cx_ladder: type[Ladder]=CXLadderLog, controlled_rz_method: GuppyFunctionDefinition[[qubit, qubit, angle], None]=crz, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[qubit, array[qubit, n_state_q], float], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_sequence.trotter_from_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_sequence.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "trotter_from_sequence[n_state_q: nat](ham_terms: list[zqp.RealTerm], sequence: list[tuple[int, float]], n_state_qubits: int, cx_ladder: type[Ladder]=CXLadderLog, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[array[qubit, n_state_q], float], None]"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_sequence.cntrl_trotter_from_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/trotter_sequence.py",
+      "line": 93,
+      "kind": "function",
+      "signature": "cntrl_trotter_from_sequence[n_state_q: nat](ham_terms: list[zqp.RealTerm], sequence: list[tuple[int, float]], n_state_qubits: int, cx_ladder: type[Ladder]=CXLadderLog, controlled_rz_method: GuppyFunctionDefinition[[qubit, qubit, angle], None]=crz, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[qubit, array[qubit, n_state_q], float], None]"
+    },
+    {
+      "symbol": "guppyalgos.errors.import_errors.NumbaImportError",
+      "source": "guppyalgos/errors/import_errors.py",
+      "line": 4,
+      "kind": "class",
+      "signature": "NumbaImportError",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self, feature_name: str)",
+          "decorators": []
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.adder_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 293,
+      "kind": "function",
+      "signature": "adder_ripple_cuccaro_mod[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.adder_ripple_cuccaro_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 386,
+      "kind": "function",
+      "signature": "adder_ripple_cuccaro_mod_dagger[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.adder_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 489,
+      "kind": "function",
+      "signature": "adder_ripple_cuccaro_carry_out[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.adder_ripple_cuccaro_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 702,
+      "kind": "function",
+      "signature": "adder_ripple_cuccaro_carry_out_dagger[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.cntrl_adder_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 738,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_cuccaro_mod[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.cntrl_adder_ripple_cuccaro_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 830,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_cuccaro_mod_dagger[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.cntrl_adder_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 926,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_cuccaro_carry_out[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_cuccaro.cntrl_adder_ripple_cuccaro_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_cuccaro.py",
+      "line": 1125,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_cuccaro_carry_out_dagger[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.adder_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 254,
+      "kind": "function",
+      "signature": "adder_ripple_gidney_mod[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.adder_ripple_gidney_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 302,
+      "kind": "function",
+      "signature": "adder_ripple_gidney_mod_dagger[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.adder_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 351,
+      "kind": "function",
+      "signature": "adder_ripple_gidney_carry_out[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.adder_ripple_gidney_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 465,
+      "kind": "function",
+      "signature": "adder_ripple_gidney_carry_out_dagger[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.cntrl_adder_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 598,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_gidney_mod[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.cntrl_adder_ripple_gidney_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 655,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_gidney_mod_dagger[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.cntrl_adder_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 708,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_gidney_carry_out[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.adder_ripple_gidney.cntrl_adder_ripple_gidney_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/adder/adder_ripple_gidney.py",
+      "line": 836,
+      "kind": "function",
+      "signature": "cntrl_adder_ripple_gidney_carry_out_dagger[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n], carry_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.bit_adders.full_adder",
+      "source": "guppyalgos/primitives/arithmetic/adder/bit_adders.py",
+      "line": 9,
+      "kind": "function",
+      "signature": "full_adder(c_in: qubit, a: qubit, b: qubit, c_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.bit_adders.half_adder",
+      "source": "guppyalgos/primitives/arithmetic/adder/bit_adders.py",
+      "line": 17,
+      "kind": "function",
+      "signature": "half_adder(a: qubit, b: qubit, c_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.bit_adders.full_adder_inverse",
+      "source": "guppyalgos/primitives/arithmetic/adder/bit_adders.py",
+      "line": 24,
+      "kind": "function",
+      "signature": "full_adder_inverse(c_in: qubit, a: qubit, b: qubit, c_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder.bit_adders.half_adder_inverse",
+      "source": "guppyalgos/primitives/arithmetic/adder/bit_adders.py",
+      "line": 32,
+      "kind": "function",
+      "signature": "half_adder_inverse(a: qubit, b: qubit, c_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.comparator.comparator_ripple_cuccaro.partial_comparator_ripple_cuccaro",
+      "source": "guppyalgos/primitives/arithmetic/comparator/comparator_ripple_cuccaro.py",
+      "line": 86,
+      "kind": "function",
+      "signature": "partial_comparator_ripple_cuccaro[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], target: qubit, ancilla: qubit, inverse: bool, uncompute_target: bool) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.comparator.comparator_ripple_cuccaro.comparator_ripple_cuccaro",
+      "source": "guppyalgos/primitives/arithmetic/comparator/comparator_ripple_cuccaro.py",
+      "line": 222,
+      "kind": "function",
+      "signature": "comparator_ripple_cuccaro[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.comparator.comparator_vandaele.comparator_vandaele",
+      "source": "guppyalgos/primitives/arithmetic/comparator/comparator_vandaele.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "comparator_vandaele(n: int) -> GuppyFunctionDefinition"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.exponentiator.exponentiator_ripple_gidney.exponentiator_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/exponentiator/exponentiator_ripple_gidney.py",
+      "line": 74,
+      "kind": "function",
+      "signature": "exponentiator_ripple_gidney_mod[n_exponent: nat, n_output: nat](exponent_reg: array[qubit, n_exponent], output_reg: array[qubit, n_output], base: int @ comptime) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.hamming_weight.num_hamming_weight_bits",
+      "source": "guppyalgos/primitives/arithmetic/hamming_weight.py",
+      "line": 128,
+      "kind": "function",
+      "signature": "num_hamming_weight_bits(n: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.hamming_weight.hamming_weight_func",
+      "source": "guppyalgos/primitives/arithmetic/hamming_weight.py",
+      "line": 136,
+      "kind": "function",
+      "signature": "hamming_weight_func[n_q: nat, logn_q: nat, nmlogn_q: nat](n: int) -> GuppyFunctionDefinition[[array[qubit, n_q]], tuple[array[qubit, logn_q], array[qubit, nmlogn_q]]]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.hamming_weight.hamming_weight_func_inv",
+      "source": "guppyalgos/primitives/arithmetic/hamming_weight.py",
+      "line": 210,
+      "kind": "function",
+      "signature": "hamming_weight_func_inv[n_q: nat, logn_q: nat, nmlogn_q: nat](n: int) -> GuppyFunctionDefinition[[array[qubit, n_q], array[qubit, logn_q], array[qubit, nmlogn_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.incrementer_cca.cat_cca",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/incrementer_cca.py",
+      "line": 36,
+      "kind": "function",
+      "signature": "cat_cca(q0: qubit, q1: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.incrementer_cca.required_clean_ancillas",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/incrementer_cca.py",
+      "line": 84,
+      "kind": "function",
+      "signature": "required_clean_ancillas(n_qubits: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.incrementer_cca.cca_incrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/incrementer_cca.py",
+      "line": 1095,
+      "kind": "function",
+      "signature": "cca_incrementer[n_q: nat](q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.incrementer_cca.cca_decrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/incrementer_cca.py",
+      "line": 1197,
+      "kind": "function",
+      "signature": "cca_decrementer[n_q: nat](q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.incrementer_cca.cntrl_cca_incrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/incrementer_cca.py",
+      "line": 1241,
+      "kind": "function",
+      "signature": "cntrl_cca_incrementer[n_q: nat](control: qubit, q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.incrementer_cca.cntrl_cca_decrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/incrementer_cca.py",
+      "line": 1325,
+      "kind": "function",
+      "signature": "cntrl_cca_decrementer[n_q: nat](control: qubit, q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.linear_depth_incrementer_1",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 61,
+      "kind": "function",
+      "signature": "linear_depth_incrementer_1[n_q: nat](q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.linear_depth_incrementer_2",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 70,
+      "kind": "function",
+      "signature": "linear_depth_incrementer_2[n_q: nat](q: array[qubit, n_q], max_value: int) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.linear_depth_incrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 104,
+      "kind": "function",
+      "signature": "linear_depth_incrementer() -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.cntrl_linear_depth_incrementer_1",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 111,
+      "kind": "function",
+      "signature": "cntrl_linear_depth_incrementer_1[n_q: nat](control: qubit, q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.cntrl_linear_depth_incrementer_2",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 121,
+      "kind": "function",
+      "signature": "cntrl_linear_depth_incrementer_2[n_q: nat](control: qubit, q: array[qubit, n_q], max_value: int) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.cntrl_linear_depth_incrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 155,
+      "kind": "function",
+      "signature": "cntrl_linear_depth_incrementer() -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.linear_depth_decrementer_1",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 162,
+      "kind": "function",
+      "signature": "linear_depth_decrementer_1[n_q: nat](q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.linear_depth_decrementer_2",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 171,
+      "kind": "function",
+      "signature": "linear_depth_decrementer_2[n_q: nat](q: array[qubit, n_q], max_value: int) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.linear_depth_decrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 192,
+      "kind": "function",
+      "signature": "linear_depth_decrementer() -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.cntrl_linear_depth_decrementer_1",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 199,
+      "kind": "function",
+      "signature": "cntrl_linear_depth_decrementer_1[n_q: nat](control: qubit, q: array[qubit, n_q]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.cntrl_linear_depth_decrementer_2",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 209,
+      "kind": "function",
+      "signature": "cntrl_linear_depth_decrementer_2[n_q: nat](control: qubit, q: array[qubit, n_q], max_value: int) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.incrementer.linear_depth_incrementer.cntrl_linear_depth_decrementer",
+      "source": "guppyalgos/primitives/arithmetic/incrementer/linear_depth_incrementer.py",
+      "line": 232,
+      "kind": "function",
+      "signature": "cntrl_linear_depth_decrementer() -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.multiplier_ripple_gidney.multiplier_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/multiplier_ripple_gidney.py",
+      "line": 114,
+      "kind": "function",
+      "signature": "multiplier_ripple_gidney_mod[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], product: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.multiplier_ripple_gidney.cntrl_multiplier_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/multiplier_ripple_gidney.py",
+      "line": 150,
+      "kind": "function",
+      "signature": "cntrl_multiplier_ripple_gidney_mod[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n], product: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.multiplier_ripple_gidney.multiplier_ripple_gidney_mod_in_place",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/multiplier_ripple_gidney.py",
+      "line": 194,
+      "kind": "function",
+      "signature": "multiplier_ripple_gidney_mod_in_place[n: nat](a_reg: array[qubit, n], b: int @ comptime) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.multiplier_ripple_gidney.cntrl_multiplier_ripple_gidney_mod_in_place",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/multiplier_ripple_gidney.py",
+      "line": 240,
+      "kind": "function",
+      "signature": "cntrl_multiplier_ripple_gidney_mod_in_place[n: nat](ctrl: qubit, a_reg: array[qubit, n], b: int @ comptime) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.subtractor_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 27,
+      "kind": "function",
+      "signature": "subtractor_ripple_cuccaro_mod[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.subtractor_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 58,
+      "kind": "function",
+      "signature": "subtractor_ripple_cuccaro_carry_out[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], borrow_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.cntrl_subtractor_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 94,
+      "kind": "function",
+      "signature": "cntrl_subtractor_ripple_cuccaro_mod[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.cntrl_subtractor_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 125,
+      "kind": "function",
+      "signature": "cntrl_subtractor_ripple_cuccaro_carry_out[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n], borrow_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.subtractor_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 165,
+      "kind": "function",
+      "signature": "subtractor_ripple_gidney_mod[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.subtractor_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 191,
+      "kind": "function",
+      "signature": "subtractor_ripple_gidney_carry_out[n: nat](a_reg: array[qubit, n], b_reg: array[qubit, n], borrow_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.cntrl_subtractor_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 223,
+      "kind": "function",
+      "signature": "cntrl_subtractor_ripple_gidney_mod[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor.subtractors.cntrl_subtractor_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/subtractor/subtractors.py",
+      "line": 248,
+      "kind": "function",
+      "signature": "cntrl_subtractor_ripple_gidney_carry_out[n: nat](ctrl: qubit, a_reg: array[qubit, n], b_reg: array[qubit, n], borrow_out: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.and_compute.temp_and_t_state_compute",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/and_compute.py",
+      "line": 14,
+      "kind": "function",
+      "signature": "temp_and_t_state_compute(q0: qubit, q1: qubit, t_qubit: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.and_compute.temp_and_compute",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/and_compute.py",
+      "line": 47,
+      "kind": "function",
+      "signature": "temp_and_compute(q0: qubit, q1: qubit, t_qubit: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.and_temporary.temp_and_comp_index",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/and_temporary.py",
+      "line": 19,
+      "kind": "function",
+      "signature": "temp_and_comp_index(control_q0: qubit, control_0_ind: bool, control_q1: qubit, control_1_ind: bool, and_operation: Callable[[qubit, qubit, qubit], None]) -> qubit"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.and_temporary.temp_and_uncomp_index",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/and_temporary.py",
+      "line": 56,
+      "kind": "function",
+      "signature": "temp_and_uncomp_index(target_q: qubit @ owned, control_q0: qubit, control_0_ind: bool, control_q1: qubit, control_1_ind: bool, and_operation: Callable[[qubit, qubit, qubit], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.and_uncompute.temp_and_uncompute",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/and_uncompute.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "temp_and_uncompute(q_0: qubit, q_1: qubit, target_q: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.utils.index_and",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/utils.py",
+      "line": 17,
+      "kind": "function",
+      "signature": "index_and(target_q: qubit, control_q0: qubit, control_0_ind: bool, control_q1: qubit, control_1_ind: bool, and_operation: Callable[[qubit, qubit, qubit], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu.ccx",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu.py",
+      "line": 13,
+      "kind": "function",
+      "signature": "ccx(control1: qubit, control2: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu.ccy",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu.py",
+      "line": 40,
+      "kind": "function",
+      "signature": "ccy(control1: qubit, control2: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu.ccz",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu.py",
+      "line": 68,
+      "kind": "function",
+      "signature": "ccz(control1: qubit, control2: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu.ccry_toffoli",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu.py",
+      "line": 96,
+      "kind": "function",
+      "signature": "ccry_toffoli(control1: qubit, control2: qubit, target: qubit, theta: angle) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu.ccry_cx",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu.py",
+      "line": 128,
+      "kind": "function",
+      "signature": "ccry_cx(control1: qubit, control2: qubit, target: qubit, theta: angle) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu_rel_phase.ccz_rel_phase",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu_rel_phase.py",
+      "line": 12,
+      "kind": "function",
+      "signature": "ccz_rel_phase(control1: qubit, control2: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu_rel_phase.ccz_rel_phase_dg",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu_rel_phase.py",
+      "line": 46,
+      "kind": "function",
+      "signature": "ccz_rel_phase_dg(control1: qubit, control2: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu_rel_phase.ccu_phase_correction",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu_rel_phase.py",
+      "line": 67,
+      "kind": "function",
+      "signature": "ccu_phase_correction(control1: qubit, control2: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu_rel_phase.ccu_phase_correction_dg",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu_rel_phase.py",
+      "line": 93,
+      "kind": "function",
+      "signature": "ccu_phase_correction_dg(control1: qubit, control2: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu_rel_phase.ccx_rel_phase",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu_rel_phase.py",
+      "line": 110,
+      "kind": "function",
+      "signature": "ccx_rel_phase(control1: qubit, control2: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.ccu_rel_phase.ccx_rel_phase_dg",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/ccu_rel_phase.py",
+      "line": 135,
+      "kind": "function",
+      "signature": "ccx_rel_phase_dg(control1: qubit, control2: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnu.MultiCntrlFunction",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnu.py",
+      "line": 12,
+      "kind": "class",
+      "signature": "MultiCntrlFunction",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, controls: array[qubit, m], targets: TargetRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "operation: Function[[qubit, TargetRegs], None]",
+        "cnx_kernel: Function[[array[qubit, m], qubit], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx.cnx",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx.py",
+      "line": 17,
+      "kind": "function",
+      "signature": "cnx[n_controls: nat](control: array[qubit, n_controls], target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx.cnx_single_ancilla",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx.py",
+      "line": 54,
+      "kind": "function",
+      "signature": "cnx_single_ancilla[n_controls: nat](control: array[qubit, n_controls], target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx.cnx_toffoli_ladder",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx.py",
+      "line": 88,
+      "kind": "function",
+      "signature": "cnx_toffoli_ladder[n_controls: nat](control: array[qubit, n_controls], target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx_approx.cnx_approx",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx_approx.py",
+      "line": 17,
+      "kind": "function",
+      "signature": "cnx_approx[n_ctrl: nat](n_ctrl: int, epsilon: float, cnx_method: GuppyFunctionDefinition[[array[qubit, n_ctrl], qubit], None]=cnx) -> GuppyFunctionDefinition[[array[qubit, n_ctrl], qubit, RNG], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx_cca.cat_cca",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx_cca.py",
+      "line": 49,
+      "kind": "function",
+      "signature": "cat_cca(q0: qubit, q1: qubit, target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx_cca.cnx_cca_logdepth",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx_cca.py",
+      "line": 603,
+      "kind": "function",
+      "signature": "cnx_cca_logdepth[n_controls: nat](controls: array[qubit, n_controls], target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx_cca.cnx_cca_logdepth_dirty",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx_cca.py",
+      "line": 657,
+      "kind": "function",
+      "signature": "cnx_cca_logdepth_dirty[n_controls: nat](controls: array[qubit, n_controls], target: qubit, borrowed_a: qubit, borrowed_b: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnx_teleportation.cnx_teleportation",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnx_teleportation.py",
+      "line": 25,
+      "kind": "function",
+      "signature": "cnx_teleportation[n_controls: nat](control: array[qubit, n_controls], target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.cnx.cnz.cnz",
+      "source": "guppyalgos/primitives/gate_decompositions/cnx/cnz.py",
+      "line": 12,
+      "kind": "function",
+      "signature": "cnz[n_controls: nat](controls: array[qubit, n_controls], target: qubit, cnx_box: Function[[array[qubit, n_controls], qubit], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.PauliObservableExpectationEstimate",
+      "source": "guppyalgos/primitives/measurement/pauli.py",
+      "line": 31,
+      "kind": "class",
+      "signature": "PauliObservableExpectationEstimate",
+      "methods": [
+        {
+          "name": "print_terms",
+          "kind": "method",
+          "signature": "print_terms(self, file: TextIO | None=None) -> None",
+          "decorators": []
+        }
+      ],
+      "fields": [
+        "expectation: float",
+        "variance: float",
+        "standard_error: float",
+        "term_estimates: dict[str, BinaryShotEstimate]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.estimate_pauli_observable_expectation_from_binary_samples",
+      "source": "guppyalgos/primitives/measurement/pauli.py",
+      "line": 82,
+      "kind": "function",
+      "signature": "estimate_pauli_observable_expectation_from_binary_samples(operator: zqp.RealTermSum, pauli_samples: Mapping[str, Sequence[bool] | Mapping[bool, int]]) -> PauliObservableExpectationEstimate"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.estimate_pauli_observable_expectation_from_bitstrings",
+      "source": "guppyalgos/primitives/measurement/pauli.py",
+      "line": 187,
+      "kind": "function",
+      "signature": "estimate_pauli_observable_expectation_from_bitstrings(operator: zqp.RealTermSum, pauli_bitstrings: Mapping[str, Sequence[Sequence[bool]] | Mapping[tuple[bool, ...], int]]) -> PauliObservableExpectationEstimate"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.make_hadamard_test_pauli",
+      "source": "guppyalgos/primitives/measurement/pauli.py",
+      "line": 228,
+      "kind": "function",
+      "signature": "make_hadamard_test_pauli[n_q: nat](pauli_string: zqp.String, size: int) -> GuppyFunctionDefinition[[array[qubit, n_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.make_direct_measure_pauli",
+      "source": "guppyalgos/primitives/measurement/pauli.py",
+      "line": 254,
+      "kind": "function",
+      "signature": "make_direct_measure_pauli[n_q: nat](measurement_structure_function: GuppyFunctionDefinition[[array[qubit, n_q]], None], size: int) -> GuppyFunctionDefinition[[array[qubit, n_q] @ owned], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.make_direct_measure_pauli_simple",
+      "source": "guppyalgos/primitives/measurement/pauli.py",
+      "line": 276,
+      "kind": "function",
+      "signature": "make_direct_measure_pauli_simple[n_q: nat](pauli_string: zqp.String, size: int) -> GuppyFunctionDefinition[[array[qubit, n_q] @ owned], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.qft_and_measure.qft_and_measure",
+      "source": "guppyalgos/primitives/measurement/qft_and_measure.py",
+      "line": 24,
+      "kind": "function",
+      "signature": "qft_and_measure[n_qft: nat](qs: array[qubit, n_qft]) -> array[bool, n_qft]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.qft_and_measure.iqft_and_measure",
+      "source": "guppyalgos/primitives/measurement/qft_and_measure.py",
+      "line": 74,
+      "kind": "function",
+      "signature": "iqft_and_measure[n_iqft: nat](qs: array[qubit, n_iqft]) -> array[bool, n_iqft]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.stats.BinaryShotEstimate",
+      "source": "guppyalgos/primitives/measurement/stats.py",
+      "line": 17,
+      "kind": "class",
+      "signature": "BinaryShotEstimate",
+      "methods": [],
+      "fields": [
+        "expectation: float",
+        "variance: float",
+        "standard_error: float",
+        "shots: int",
+        "positive_shots: int",
+        "negative_shots: int"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.stats.estimate_expectation_from_binary_samples",
+      "source": "guppyalgos/primitives/measurement/stats.py",
+      "line": 64,
+      "kind": "function",
+      "signature": "estimate_expectation_from_binary_samples(samples: Sequence[bool] | Mapping[bool, int]) -> BinaryShotEstimate"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.utils.measure_stack",
+      "source": "guppyalgos/primitives/measurement/utils.py",
+      "line": 20,
+      "kind": "function",
+      "signature": "measure_stack[n_work: nat](qs: Stack[qubit, n_work] @ owned) -> array[Option[Measurement], n_work]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.utils.discard_stack",
+      "source": "guppyalgos/primitives/measurement/utils.py",
+      "line": 42,
+      "kind": "function",
+      "signature": "discard_stack[n_work: nat](qs: Stack[qubit, n_work] @ owned) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.utils.discard_nested_array",
+      "source": "guppyalgos/primitives/measurement/utils.py",
+      "line": 58,
+      "kind": "function",
+      "signature": "discard_nested_array[n_qubits_per_register: nat, n_registers: nat](nested_qregs: array[array[qubit, n_qubits_per_register], n_registers] @ owned) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli.pauli_to_gate",
+      "source": "guppyalgos/primitives/pauli/pauli.py",
+      "line": 14,
+      "kind": "function",
+      "signature": "pauli_to_gate[n_q: nat](pauli_string: zqp.String, size: int) -> GuppyFunctionDefinition[array[qubit, n_q], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli.pauli_to_cntrl_gate",
+      "source": "guppyalgos/primitives/pauli/pauli.py",
+      "line": 45,
+      "kind": "function",
+      "signature": "pauli_to_cntrl_gate[n_q: nat](pauli_string: zqp.String, size: int, phase: float=0.0) -> GuppyFunctionDefinition[[qubit, array[qubit, n_q]], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli.pauli_to_z_basis",
+      "source": "guppyalgos/primitives/pauli/pauli.py",
+      "line": 83,
+      "kind": "function",
+      "signature": "pauli_to_z_basis[n_q: nat](pauli_string: zqp.String, size: int, dagger: bool=False) -> GuppyFunctionDefinition[array[qubit, n_q], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_exp.pauli_exp.pauli_exp",
+      "source": "guppyalgos/primitives/pauli/pauli_exp/pauli_exp.py",
+      "line": 19,
+      "kind": "function",
+      "signature": "pauli_exp[n_state_q: nat](pauli_string: zqp.String, n_qubits: int, cx_ladder: type[Ladder]=CXLadderLog, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[array[qubit, n_state_q], angle], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_exp.pauli_exp.cntrl_pauli_exp",
+      "source": "guppyalgos/primitives/pauli/pauli_exp/pauli_exp.py",
+      "line": 101,
+      "kind": "function",
+      "signature": "cntrl_pauli_exp[n_state_q: nat](pauli_string: zqp.String, n_qubits: int, cx_ladder: type[Ladder]=CXLadderLog, controlled_rz_method: GuppyFunctionDefinition[[qubit, qubit, angle], None]=crz, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[qubit, array[qubit, n_state_q], angle], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_exp.pauli_exp_depth1.pauli_exp_depth1",
+      "source": "guppyalgos/primitives/pauli/pauli_exp/pauli_exp_depth1.py",
+      "line": 124,
+      "kind": "function",
+      "signature": "pauli_exp_depth1[n_state_q: nat](pauli_string: zqp.String, n_qubits: int, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[array[qubit, n_state_q], angle], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.comparator_based_rz.ConstantComparator",
+      "source": "guppyalgos/primitives/rotations/comparator_based_rz.py",
+      "line": 41,
+      "kind": "class",
+      "signature": "ConstantComparator",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, a: array[qubit, n], b: array[qubit, n_ancillas], target: qubit, k: int) -> None",
+          "decorators": [
+            "guppy.require",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.comparator_based_rz.ConstantComparatorCascade",
+      "source": "guppyalgos/primitives/rotations/comparator_based_rz.py",
+      "line": 73,
+      "kind": "class",
+      "signature": "ConstantComparatorCascade",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, a: array[qubit, n], b: array[qubit, n_ancillas], target: qubit, k: int) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "comp_and_op: Function[[qubit, qubit, qubit], None]",
+        "uncomp_and_op: Function[[qubit, qubit, qubit], None]",
+        "dagger: bool"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.comparator_based_rz.ComparatorBasedRz",
+      "source": "guppyalgos/primitives/rotations/comparator_based_rz.py",
+      "line": 150,
+      "kind": "class",
+      "signature": "ComparatorBasedRz",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, target: qubit, theta: angle) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "comparator: ComparatorType",
+        "inverse_comparator: ComparatorType",
+        "max_attempts: Option[int]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.comparator_based_rz.comparator_based_rz_cascade",
+      "source": "guppyalgos/primitives/rotations/comparator_based_rz.py",
+      "line": 251,
+      "kind": "function",
+      "signature": "comparator_based_rz_cascade(epsilon: float, max_attempts: int | None=None) -> GuppyFunctionDefinition[[qubit, angle], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.comparator_based_rz.n_constant_comparator_cascade_ancillas",
+      "source": "guppyalgos/primitives/rotations/comparator_based_rz.py",
+      "line": 311,
+      "kind": "function",
+      "signature": "n_constant_comparator_cascade_ancillas(n: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.comparator_based_rz.n_comparator_based_rz_cascade_ancillas",
+      "source": "guppyalgos/primitives/rotations/comparator_based_rz.py",
+      "line": 316,
+      "kind": "function",
+      "signature": "n_comparator_based_rz_cascade_ancillas(epsilon: float) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.givens_rotation.givens_with_custom_rz",
+      "source": "guppyalgos/primitives/rotations/givens_rotation.py",
+      "line": 11,
+      "kind": "function",
+      "signature": "givens_with_custom_rz(rz_method: GuppyFunctionDefinition[[qubit, angle], None]) -> GuppyFunctionDefinition[[qubit, qubit, angle], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.hamming_weight_phasing.hamming_weight_phase",
+      "source": "guppyalgos/primitives/rotations/hamming_weight_phasing.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "hamming_weight_phase[n_q: nat](n: int, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[array[qubit, n_q], angle], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.phase_gradient_givens_rotation.GivensRotationPhaseGradient",
+      "source": "guppyalgos/primitives/rotations/phase_gradient_givens_rotation.py",
+      "line": 24,
+      "kind": "class",
+      "signature": "GivensRotationPhaseGradient",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, data_qreg: array[qubit, n_data_q], rotation_regs: tuple[qubit, qubit]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "daggered",
+          "kind": "method",
+          "signature": "daggered(self, data_qreg: array[qubit, n_data_q], rotation_regs: tuple[qubit, qubit]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "phase_gradient: array[qubit, n_data_q]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.phase_gradient_rotation.RotationPhaseGradient",
+      "source": "guppyalgos/primitives/rotations/phase_gradient_rotation.py",
+      "line": 20,
+      "kind": "class",
+      "signature": "RotationPhaseGradient",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, data_qreg: array[qubit, n_data_q], rotation_target: qubit) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "daggered",
+          "kind": "method",
+          "signature": "daggered(self, data_qreg: array[qubit, n_data_q], rotation_target: qubit) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "phase_gradient: array[qubit, n_data_q]",
+        "axis: Axis"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.qrom_givens_cascade.GivensCascadePhaseGradient",
+      "source": "guppyalgos/primitives/rotations/qrom_givens_cascade.py",
+      "line": 36,
+      "kind": "class",
+      "signature": "GivensCascadePhaseGradient",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, data_qregs: array[array[qubit, n_data_q], n_givens], rotation_regs: array[qubit, n_modes]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "daggered",
+          "kind": "method",
+          "signature": "daggered(self, data_qregs: array[array[qubit, n_data_q], n_givens], rotation_regs: array[qubit, n_modes]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "phase_gradient: array[qubit, n_data_q]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.qrom_rotation.qrom_identity",
+      "source": "guppyalgos/primitives/rotations/qrom_rotation.py",
+      "line": 12,
+      "kind": "function",
+      "signature": "qrom_identity[IndexRegs, TargetRegs](index_regs: IndexRegs, target_regs: TargetRegs) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.qrom_rotation.Rotator",
+      "source": "guppyalgos/primitives/rotations/qrom_rotation.py",
+      "line": 20,
+      "kind": "class",
+      "signature": "Rotator",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, data_qreg: TargetRegs, rotation_regs: RotationRegs) -> None",
+          "decorators": [
+            "guppy.require",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "daggered",
+          "kind": "method",
+          "signature": "daggered(self, data_qreg: TargetRegs, rotation_regs: RotationRegs) -> None",
+          "decorators": [
+            "guppy.require",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.qrom_rotation.QROMRotations",
+      "source": "guppyalgos/primitives/rotations/qrom_rotation.py",
+      "line": 45,
+      "kind": "class",
+      "signature": "QROMRotations",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, index_qreg: IndexRegs, data_qreg: TargetRegs, rotation_regs: RotationRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "daggered",
+          "kind": "method",
+          "signature": "daggered(self, index_qreg: IndexRegs, data_qreg: TargetRegs, rotation_regs: RotationRegs) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "qrom_compute: Function[[IndexRegs, TargetRegs], None]",
+        "rotation_box: RotBox",
+        "qrom_uncompute: Function[[IndexRegs, TargetRegs], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.register_incremented_givens_rotation.xx_basis_change",
+      "source": "guppyalgos/primitives/rotations/register_incremented_givens_rotation.py",
+      "line": 14,
+      "kind": "function",
+      "signature": "xx_basis_change(theta: angle, q0: qubit, q1: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.register_incremented_givens_rotation.GivensRotationRegisterIncremented",
+      "source": "guppyalgos/primitives/rotations/register_incremented_givens_rotation.py",
+      "line": 26,
+      "kind": "class",
+      "signature": "GivensRotationRegisterIncremented",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, data_qreg: array[qubit, n_data_q], rotation_regs: tuple[qubit, qubit]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "daggered",
+          "kind": "method",
+          "signature": "daggered(self, data_qreg: array[qubit, n_data_q], rotation_regs: tuple[qubit, qubit]) -> None",
+          "decorators": [
+            "guppy.comptime",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.register_incremented_rotation.RotationRegisterIncremented",
+      "source": "guppyalgos/primitives/rotations/register_incremented_rotation.py",
+      "line": 16,
+      "kind": "class",
+      "signature": "RotationRegisterIncremented",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, data_qreg: array[qubit, n_data_q], rotation_target: qubit) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "daggered",
+          "kind": "method",
+          "signature": "daggered(self, data_qreg: array[qubit, n_data_q], rotation_target: qubit) -> None",
+          "decorators": [
+            "guppy.comptime",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "axis: Axis"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.repeat_until_success_arbitrary.dummy_theta_resource_state",
+      "source": "guppyalgos/primitives/rotations/repeat_until_success_arbitrary.py",
+      "line": 14,
+      "kind": "function",
+      "signature": "dummy_theta_resource_state(q: qubit, theta: angle) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.repeat_until_success_arbitrary.repeat_until_success_rz",
+      "source": "guppyalgos/primitives/rotations/repeat_until_success_arbitrary.py",
+      "line": 29,
+      "kind": "function",
+      "signature": "repeat_until_success_rz(theta_state_method: GuppyFunctionDefinition[[qubit, float], None]) -> GuppyFunctionDefinition[[qubit, angle], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.rotation_helper.RotationAxis",
+      "source": "guppyalgos/primitives/rotations/rotation_helper.py",
+      "line": 10,
+      "kind": "class",
+      "signature": "RotationAxis",
+      "methods": [
+        {
+          "name": "prepare_basis",
+          "kind": "method",
+          "signature": "prepare_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy.require"
+          ]
+        },
+        {
+          "name": "restore_basis",
+          "kind": "method",
+          "signature": "restore_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy.require"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.rotation_helper.RotationAxisX",
+      "source": "guppyalgos/primitives/rotations/rotation_helper.py",
+      "line": 25,
+      "kind": "class",
+      "signature": "RotationAxisX",
+      "methods": [
+        {
+          "name": "prepare_basis",
+          "kind": "method",
+          "signature": "prepare_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "restore_basis",
+          "kind": "method",
+          "signature": "restore_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.rotation_helper.RotationAxisY",
+      "source": "guppyalgos/primitives/rotations/rotation_helper.py",
+      "line": 40,
+      "kind": "class",
+      "signature": "RotationAxisY",
+      "methods": [
+        {
+          "name": "prepare_basis",
+          "kind": "method",
+          "signature": "prepare_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "restore_basis",
+          "kind": "method",
+          "signature": "restore_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.rotation_helper.RotationAxisZ",
+      "source": "guppyalgos/primitives/rotations/rotation_helper.py",
+      "line": 57,
+      "kind": "class",
+      "signature": "RotationAxisZ",
+      "methods": [
+        {
+          "name": "prepare_basis",
+          "kind": "method",
+          "signature": "prepare_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "restore_basis",
+          "kind": "method",
+          "signature": "restore_basis(self, target_q: qubit) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.basis_rotation.basis_rotation_implementation",
+      "source": "guppyalgos/primitives/state_preparation/basis_rotation.py",
+      "line": 16,
+      "kind": "function",
+      "signature": "basis_rotation_implementation(mode_matrix: NDArray[numpy.float64], elementary_rotation: GuppyFunctionDefinition[[qubit, qubit, angle], None] | None=None, elementary_phase_rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz, atol: float=1e-10) -> tuple[GuppyFunctionDefinition, list[tuple[int, int, float]], list[tuple[int, float]], float]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.dicke_state.dicke_nk",
+      "source": "guppyalgos/primitives/state_preparation/dicke_state.py",
+      "line": 17,
+      "kind": "function",
+      "signature": "dicke_nk[n: nat](qs: array[qubit, n], k: int @ comptime) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.dicke_state.u_nk",
+      "source": "guppyalgos/primitives/state_preparation/dicke_state.py",
+      "line": 40,
+      "kind": "function",
+      "signature": "u_nk[n: nat](qs: array[qubit, n], k: int @ comptime) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.dicke_state.scs_m_t",
+      "source": "guppyalgos/primitives/state_preparation/dicke_state.py",
+      "line": 50,
+      "kind": "function",
+      "signature": "scs_m_t[n: nat](qs: array[qubit, n], m: int @ comptime, t: int @ comptime) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.ghz.ghz_state",
+      "source": "guppyalgos/primitives/state_preparation/ghz.py",
+      "line": 18,
+      "kind": "function",
+      "signature": "ghz_state[n: nat](q: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.phase_gradient.Convention",
+      "source": "guppyalgos/primitives/state_preparation/phase_gradient.py",
+      "line": 15,
+      "kind": "class",
+      "signature": "Convention",
+      "methods": [],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.phase_gradient.phase_gradient",
+      "source": "guppyalgos/primitives/state_preparation/phase_gradient.py",
+      "line": 29,
+      "kind": "function",
+      "signature": "phase_gradient[n_pg: nat](n_qubits: int, convention: Convention=Convention.Standard, rz_method: GuppyFunctionDefinition[[qubit, angle], None]=rz) -> GuppyFunctionDefinition[[array[qubit, n_pg]], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.uniform.uniform_state",
+      "source": "guppyalgos/primitives/state_preparation/uniform.py",
+      "line": 19,
+      "kind": "function",
+      "signature": "uniform_state[n: nat](num_nonzero_amplitudes: int, cnx_box: GuppyFunctionDefinition[[array[qubit, n], qubit], None]=cnx, comparator_box: GuppyFunctionDefinition[[array[qubit, n], array[qubit, n], qubit], None]=comparator_ripple_cuccaro, dagger: bool=False) -> GuppyFunctionDefinition[[array[qubit, n]], None]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.equality.equality_test.equality_test",
+      "source": "guppyalgos/primitives/subroutines/equality/equality_test.py",
+      "line": 13,
+      "kind": "function",
+      "signature": "equality_test[n_register_qubits: nat](cnx_box: Callable[[array[qubit, n_register_qubits], qubit], None], lhs: array[qubit, n_register_qubits], rhs: array[qubit, n_register_qubits], flag: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_basic.fanout_basic",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_basic.py",
+      "line": 12,
+      "kind": "function",
+      "signature": "fanout_basic[n_data_qubits: nat](control: qubit, data_qs: array[qubit, n_data_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_helpers.fanout_from_data",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_helpers.py",
+      "line": 14,
+      "kind": "function",
+      "signature": "fanout_from_data(data: list[bool] | list[list[bool]], fan_out_flat_fn: GuppyFunctionDefinition) -> GuppyFunctionDefinition"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_log.fanout_log",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_log.py",
+      "line": 12,
+      "kind": "function",
+      "signature": "fanout_log[n_data_qubits: nat](control: qubit, data_qs: array[qubit, n_data_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement.fanout_measurement_compute_total_qubits",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_measurement.py",
+      "line": 23,
+      "kind": "function",
+      "signature": "fanout_measurement_compute_total_qubits(n_state_qubits: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement.fanout_measurement_compute",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_measurement.py",
+      "line": 42,
+      "kind": "function",
+      "signature": "fanout_measurement_compute[n_state_qubits: nat](q_target: qubit, qs_target_copies: array[qubit, n_state_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement.fanout_measurement_uncompute",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_measurement.py",
+      "line": 105,
+      "kind": "function",
+      "signature": "fanout_measurement_uncompute[n_state_qubits: nat](q_target: qubit, qs_copies: array[qubit, n_state_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement.fanout_measurement_parity_total_qubits",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_measurement.py",
+      "line": 140,
+      "kind": "function",
+      "signature": "fanout_measurement_parity_total_qubits(n_state_qubits: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement.fanout_measurement_parity",
+      "source": "guppyalgos/primitives/subroutines/fanout/fanout_measurement.py",
+      "line": 159,
+      "kind": "function",
+      "signature": "fanout_measurement_parity[n_state_qubits: nat](q_target: qubit, qs_inputs: array[qubit, n_state_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ccx_v_chain.ccx_v_chain",
+      "source": "guppyalgos/primitives/subroutines/ladders/ccx_v_chain.py",
+      "line": 30,
+      "kind": "function",
+      "signature": "ccx_v_chain[n: nat](controls_a: array[qubit, n], controls_b: array[qubit, n], target: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ccx_v_chain.ccx_v_chain_logdepth",
+      "source": "guppyalgos/primitives/subroutines/ladders/ccx_v_chain.py",
+      "line": 244,
+      "kind": "function",
+      "signature": "ccx_v_chain_logdepth(n: int) -> GuppyFunctionDefinition"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cnx_ladder.cnx_ladder_logdepth_num_ancilla",
+      "source": "guppyalgos/primitives/subroutines/ladders/cnx_ladder.py",
+      "line": 17,
+      "kind": "function",
+      "signature": "cnx_ladder_logdepth_num_ancilla(k: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cnx_ladder.cnx_ladder_logdepth",
+      "source": "guppyalgos/primitives/subroutines/ladders/cnx_ladder.py",
+      "line": 32,
+      "kind": "function",
+      "signature": "cnx_ladder_logdepth(k: int, n: int, inverse: bool=False) -> GuppyFunctionDefinition"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cx_ladder.CXLadderLinear",
+      "source": "guppyalgos/primitives/subroutines/ladders/cx_ladder.py",
+      "line": 14,
+      "kind": "class",
+      "signature": "CXLadderLinear",
+      "methods": [
+        {
+          "name": "ascending",
+          "kind": "method",
+          "signature": "ascending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "ascending_dagger",
+          "kind": "method",
+          "signature": "ascending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "descending",
+          "kind": "method",
+          "signature": "descending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "descending_dagger",
+          "kind": "method",
+          "signature": "descending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cx_ladder.CXLadderLog",
+      "source": "guppyalgos/primitives/subroutines/ladders/cx_ladder.py",
+      "line": 70,
+      "kind": "class",
+      "signature": "CXLadderLog",
+      "methods": [
+        {
+          "name": "ascending",
+          "kind": "method",
+          "signature": "ascending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "ascending_dagger",
+          "kind": "method",
+          "signature": "ascending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "descending",
+          "kind": "method",
+          "signature": "descending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        },
+        {
+          "name": "descending_dagger",
+          "kind": "method",
+          "signature": "descending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cx_ladder.ladder_inds_from_ascending",
+      "source": "guppyalgos/primitives/subroutines/ladders/cx_ladder.py",
+      "line": 228,
+      "kind": "function",
+      "signature": "ladder_inds_from_ascending(asc_inds: list[tuple[int, int]], index_type: LadderIndexing) -> list[tuple[int, int]]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cx_ladder.log_cx_ladder_indices",
+      "source": "guppyalgos/primitives/subroutines/ladders/cx_ladder.py",
+      "line": 254,
+      "kind": "function",
+      "signature": "log_cx_ladder_indices(n_qubits: int) -> list[tuple[int, int]]"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ladder.Ladder",
+      "source": "guppyalgos/primitives/subroutines/ladders/ladder.py",
+      "line": 10,
+      "kind": "class",
+      "signature": "Ladder",
+      "methods": [
+        {
+          "name": "ascending",
+          "kind": "method",
+          "signature": "ascending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy.require"
+          ]
+        },
+        {
+          "name": "descending",
+          "kind": "method",
+          "signature": "descending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy.require"
+          ]
+        },
+        {
+          "name": "ascending_dagger",
+          "kind": "method",
+          "signature": "ascending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy.require"
+          ]
+        },
+        {
+          "name": "descending_dagger",
+          "kind": "method",
+          "signature": "descending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy.require"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ladder.LadderIndexing",
+      "source": "guppyalgos/primitives/subroutines/ladders/ladder.py",
+      "line": 45,
+      "kind": "class",
+      "signature": "LadderIndexing",
+      "methods": [],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.toffoli_ladder.ToffoliLadderLinear",
+      "source": "guppyalgos/primitives/subroutines/ladders/toffoli_ladder.py",
+      "line": 22,
+      "kind": "class",
+      "signature": "ToffoliLadderLinear",
+      "methods": [
+        {
+          "name": "ascending",
+          "kind": "method",
+          "signature": "ascending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "ascending_dagger",
+          "kind": "method",
+          "signature": "ascending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "descending",
+          "kind": "method",
+          "signature": "descending[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "descending_dagger",
+          "kind": "method",
+          "signature": "descending_dagger[n: nat](self, qs: array[qubit, n]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "n_gates",
+          "kind": "method",
+          "signature": "n_gates(self, n_qubits: int) -> int",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "num_ancilla",
+          "kind": "method",
+          "signature": "num_ancilla(self, n: int) -> int",
+          "decorators": [
+            "guppy"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.toffoli_ladder.ToffoliLadderLog",
+      "source": "guppyalgos/primitives/subroutines/ladders/toffoli_ladder.py",
+      "line": 84,
+      "kind": "class",
+      "signature": "ToffoliLadderLog",
+      "methods": [
+        {
+          "name": "ascending",
+          "kind": "method",
+          "signature": "ascending[n_q: nat](self, qs: array[qubit, n_q]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "ascending_dagger",
+          "kind": "method",
+          "signature": "ascending_dagger[n_q: nat](self, qs: array[qubit, n_q]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "descending",
+          "kind": "method",
+          "signature": "descending[n_q: nat](self, qs: array[qubit, n_q]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "descending_dagger",
+          "kind": "method",
+          "signature": "descending_dagger[n_q: nat](self, qs: array[qubit, n_q]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "ascending_with_cca",
+          "kind": "method",
+          "signature": "ascending_with_cca[n_q: nat, n_a: nat](self, qs: array[qubit, n_q], anc: array[qubit, n_a]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "ascending_dagger_with_cca",
+          "kind": "method",
+          "signature": "ascending_dagger_with_cca[n_q: nat, n_a: nat](self, qs: array[qubit, n_q], anc: array[qubit, n_a]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "descending_with_cca",
+          "kind": "method",
+          "signature": "descending_with_cca[n_q: nat, n_a: nat](self, qs: array[qubit, n_q], anc: array[qubit, n_a]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "descending_dagger_with_cca",
+          "kind": "method",
+          "signature": "descending_dagger_with_cca[n_q: nat, n_a: nat](self, qs: array[qubit, n_q], anc: array[qubit, n_a]) -> None",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "n_gates",
+          "kind": "method",
+          "signature": "n_gates(self, n_qubits: int) -> int",
+          "decorators": [
+            "guppy"
+          ]
+        },
+        {
+          "name": "num_ancilla",
+          "kind": "method",
+          "signature": "num_ancilla(self, n_q: int) -> int",
+          "decorators": [
+            "guppy"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.toffoli_ladder.log_toffoli_ladder_num_ancilla",
+      "source": "guppyalgos/primitives/subroutines/ladders/toffoli_ladder.py",
+      "line": 324,
+      "kind": "function",
+      "signature": "log_toffoli_ladder_num_ancilla(n_qubits: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.parity.parity.parity_laqcc_total_qubits",
+      "source": "guppyalgos/primitives/subroutines/parity/parity.py",
+      "line": 12,
+      "kind": "function",
+      "signature": "parity_laqcc_total_qubits(n_input_qubits: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.parity.parity.parity_sequential",
+      "source": "guppyalgos/primitives/subroutines/parity/parity.py",
+      "line": 31,
+      "kind": "function",
+      "signature": "parity_sequential[n_qs_qubits: nat](q_target: qubit, qs_inputs: array[qubit, n_qs_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.parity.parity.parity_laqcc",
+      "source": "guppyalgos/primitives/subroutines/parity/parity.py",
+      "line": 59,
+      "kind": "function",
+      "signature": "parity_laqcc[n_qs_qubits: nat](q_target: qubit, qs_inputs: array[qubit, n_qs_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.qft.qft.qft",
+      "source": "guppyalgos/primitives/subroutines/qft/qft.py",
+      "line": 15,
+      "kind": "function",
+      "signature": "qft[n_qft: nat](qs: array[qubit, n_qft]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.qft.qft.iqft",
+      "source": "guppyalgos/primitives/subroutines/qft/qft.py",
+      "line": 36,
+      "kind": "function",
+      "signature": "iqft[n_iqft: nat](qs: array[qubit, n_iqft]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.reflection_box.reflection_box",
+      "source": "guppyalgos/primitives/subroutines/reflection/reflection_box.py",
+      "line": 30,
+      "kind": "function",
+      "signature": "reflection_box[n_qubits: nat, n_controls: nat](qreg: array[qubit, n_qubits], cnx_box: Function[[array[qubit, n_controls], qubit], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.reflection_box.Reflection",
+      "source": "guppyalgos/primitives/subroutines/reflection/reflection_box.py",
+      "line": 74,
+      "kind": "class",
+      "signature": "Reflection",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, qreg: array[qubit, n_qubits]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "cnx_method: Function[[array[qubit, n_controls], qubit], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.reflection_box.cntrl_reflection_box",
+      "source": "guppyalgos/primitives/subroutines/reflection/reflection_box.py",
+      "line": 105,
+      "kind": "function",
+      "signature": "cntrl_reflection_box[n_qubits: nat](control: qubit, qreg: array[qubit, n_qubits], cnx_box: Function[[array[qubit, n_qubits], qubit], None]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.reflection_box.ReflectionCntrl",
+      "source": "guppyalgos/primitives/subroutines/reflection/reflection_box.py",
+      "line": 149,
+      "kind": "class",
+      "signature": "ReflectionCntrl",
+      "methods": [
+        {
+          "name": "compose",
+          "kind": "method",
+          "signature": "compose(self, control: qubit, qreg: array[qubit, n_qubits]) -> None",
+          "decorators": [
+            "guppy",
+            "no_type_check"
+          ]
+        }
+      ],
+      "fields": [
+        "cnx_method: Function[[array[qubit, n_qubits], qubit], None]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.swap.swapup.swapup_linear_qubit",
+      "source": "guppyalgos/primitives/subroutines/swap/swapup.py",
+      "line": 69,
+      "kind": "function",
+      "signature": "swapup_linear_qubit[n_index_qubits: nat, n_state_qubits: nat](index_qreg: array[qubit, n_index_qubits], state_qreg: array[qubit, n_state_qubits]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.swap.swapup.swapup_linear_register",
+      "source": "guppyalgos/primitives/subroutines/swap/swapup.py",
+      "line": 101,
+      "kind": "function",
+      "signature": "swapup_linear_register[n_index_qubits: nat, width: nat, n_state_registers: nat](index_qreg: array[qubit, n_index_qubits], state_qregs: array[array[qubit, width], n_state_registers]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.swap.swapup.swapup_linear",
+      "source": "guppyalgos/primitives/subroutines/swap/swapup.py",
+      "line": 124,
+      "kind": "function",
+      "signature": "swapup_linear() -> None"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.teleport.quantum_teleportation.quantum_teleportation",
+      "source": "guppyalgos/primitives/subroutines/teleport/quantum_teleportation.py",
+      "line": 14,
+      "kind": "function",
+      "signature": "quantum_teleportation[n: nat](src: array[qubit, n] @ owned, out: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.testing.Endianness",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 33,
+      "kind": "class",
+      "signature": "Endianness",
+      "methods": [],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.testing.get_statevector",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 60,
+      "kind": "function",
+      "signature": "get_statevector(main: RunnableGuppy, n_qubits: int, *, main_args_dict: dict[str, Any] | None=None) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.get_unitary",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 144,
+      "kind": "function",
+      "signature": "get_unitary[n_state: nat](circ: GuppyFunctionDefinition[[array[qubit, n_state]], None], n_qubits: int, endianness: Endianness=Endianness.BIG, n_extra_qubits: int=0, *, simulator: Simulator | None=None) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.get_unitary_assumed_phase",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 202,
+      "kind": "function",
+      "signature": "get_unitary_assumed_phase[n_state: nat](circ: GuppyFunctionDefinition[[array[qubit, n_state]], None], n_qubits: int, endianness: Endianness=Endianness.BIG, n_extra_qubits: int=0) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.statevector_projected_selene",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 362,
+      "kind": "function",
+      "signature": "statevector_projected_selene(main: RunnableGuppy, n_qubits: int, post_select_dict: dict[str, list[bool]], returned_specified_qubits: list[int] | None=None, renormalize: bool=True, *, returned_state_tag: str | None=None, main_args_dict: dict[str, Any] | None=None) -> SeleneQuestState"
+    },
+    {
+      "symbol": "guppyalgos.testing.get_statevector_projected",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 492,
+      "kind": "function",
+      "signature": "get_statevector_projected(main: RunnableGuppy, n_qubits: int, post_select_dict: dict[str, list[bool]], renormalize: bool=True, *, main_args_dict: dict[str, Any] | None=None) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.get_unitary_projected",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 534,
+      "kind": "function",
+      "signature": "get_unitary_projected(circ: GuppyFunctionDefinition, n_state_qubits: int, post_select_dict: dict[str, list[bool]], pre_select_dict: dict[str, list[bool]] | None=None, endianness: Endianness=Endianness.BIG, n_extra_qubits: int=0) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.switch_endianness",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 632,
+      "kind": "function",
+      "signature": "switch_endianness(vec: NDArray[np.complex128]) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.switch_matrix_endianness",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 666,
+      "kind": "function",
+      "signature": "switch_matrix_endianness(mat: NDArray[np.complex128]) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.align_phase",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 698,
+      "kind": "function",
+      "signature": "align_phase(vec: NDArray[np.complex128], threshold: float=1e-08) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.testing.assert_allclose_ignorephase",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 708,
+      "kind": "function",
+      "signature": "assert_allclose_ignorephase(a: NDArray[np.complex128], b: NDArray[np.complex128], threshold: float=1e-08) -> None"
+    },
+    {
+      "symbol": "guppyalgos.testing.assert_cntrl_unitary",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 721,
+      "kind": "function",
+      "signature": "assert_cntrl_unitary(circ: GuppyFunctionDefinition, expected_active_unitary: NDArray[np.complex128], n_state_qubits: int, post_select_dict: dict[str, list[bool]], *, control_name: str='control', endianness: Endianness=Endianness.BIG, n_extra_qubits: int=0, threshold: float=1e-08) -> None"
+    },
+    {
+      "symbol": "guppyalgos.testing.assert_unitary_modifiers",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 798,
+      "kind": "function",
+      "signature": "assert_unitary_modifiers[n_state: nat](circ: GuppyFunctionDefinition[[array[qubit, n_state]], None], n_qubits: int, *, expected_unitary: NDArray[np.complex128], endianness: Endianness=Endianness.BIG, n_extra_qubits: int=0, threshold: float=1e-08) -> None"
+    },
+    {
+      "symbol": "guppyalgos.testing.project_state_onto_bitstring",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 904,
+      "kind": "function",
+      "signature": "project_state_onto_bitstring(state: SeleneQuestState | SubQuestState, bitstring: list[bool], zero_threshold: float=1e-12, new_specified_qubits: list[int] | None=None, renormalize: bool=True) -> TracedState[SubQuestState]"
+    },
+    {
+      "symbol": "guppyalgos.testing.hamming_weight",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 1002,
+      "kind": "function",
+      "signature": "hamming_weight(i: int, n: int) -> int"
+    },
+    {
+      "symbol": "guppyalgos.testing.get_total_state_on_only_specified_registers",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 1007,
+      "kind": "function",
+      "signature": "get_total_state_on_only_specified_registers(states: dict[str, SeleneQuestState], result_tags: list[str]) -> tuple[SubQuestState, dict[str, list[int]]]"
+    },
+    {
+      "symbol": "guppyalgos.testing.SubQuestState",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 1065,
+      "kind": "class",
+      "signature": "SubQuestState",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self, state: NDArray[np.complex128], total_qubits: int, specified_qubits: list[int], projected_out_qubits: list[int])",
+          "decorators": []
+        },
+        {
+          "name": "state",
+          "kind": "property",
+          "signature": "state(self) -> np.ndarray",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "specified_qubits",
+          "kind": "property",
+          "signature": "specified_qubits(self) -> list[int]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "specified_qubits",
+          "kind": "property-setter",
+          "signature": "specified_qubits(self, spec_qubits_outer: list[int]) -> None",
+          "decorators": [
+            "specified_qubits.setter"
+          ]
+        },
+        {
+          "name": "get_density_matrix",
+          "kind": "method",
+          "signature": "get_density_matrix(self, zero_threshold: float=1e-12) -> np.ndarray",
+          "decorators": []
+        },
+        {
+          "name": "get_state_vector_distribution",
+          "kind": "method",
+          "signature": "get_state_vector_distribution(self, zero_threshold=1e-12) -> list[TracedState[np.ndarray]]",
+          "decorators": []
+        },
+        {
+          "name": "get_single_state",
+          "kind": "method",
+          "signature": "get_single_state(self, zero_threshold=1e-12) -> np.ndarray",
+          "decorators": []
+        },
+        {
+          "name": "get_dirac_notation",
+          "kind": "method",
+          "signature": "get_dirac_notation(self, zero_threshold=1e-12) -> list[TracedState]",
+          "decorators": []
+        },
+        {
+          "name": "get_single_dirac_notation",
+          "kind": "method",
+          "signature": "get_single_dirac_notation(self, zero_threshold=1e-12) -> TracedState",
+          "decorators": []
+        }
+      ],
+      "fields": [
+        "_wrapped: SeleneQuestState",
+        "total_qubits: int",
+        "_projected_out_qubits: list[int]"
+      ]
+    },
+    {
+      "symbol": "guppyalgos.testing.extract_state_branches_in_superposition",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 1173,
+      "kind": "function",
+      "signature": "extract_state_branches_in_superposition(states: dict[str, SeleneQuestState], branch_tag: str, result_tags: list[str], branch_bitstrings: list[list[bool]]) -> dict[tuple[bool, ...], TracedState[SeleneQuestState]]"
+    },
+    {
+      "symbol": "guppyalgos.testing.chebyshev_power_matrix",
+      "source": "guppyalgos/testing/__init__.py",
+      "line": 1210,
+      "kind": "function",
+      "signature": "chebyshev_power_matrix(mat: NDArray[np.complex128], power: int) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.array.discard_nested_arrays",
+      "source": "guppyalgos/utils/guppy/array.py",
+      "line": 11,
+      "kind": "function",
+      "signature": "discard_nested_arrays[n_arrays: nat, n_qubits: nat](arrays: array[array[qubit, n_qubits], n_arrays] @ owned) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.array.split_array",
+      "source": "guppyalgos/utils/guppy/array.py",
+      "line": 27,
+      "kind": "function",
+      "signature": "split_array[n: nat, T](arr_in: array[T, n] @ owned, n_a: nat @ comptime, n_b: nat @ comptime) -> tuple[array[T, 'n_a'], array[T, 'n_b']]"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.array.join_arrays",
+      "source": "guppyalgos/utils/guppy/array.py",
+      "line": 50,
+      "kind": "function",
+      "signature": "join_arrays[n_a: nat, n_b: nat, T](arr_a: array[T, n_a] @ owned, arr_b: array[T, n_b] @ owned, n_tot: nat @ comptime) -> array[T, 'n_tot']"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.array.join_nested_arrays",
+      "source": "guppyalgos/utils/guppy/array.py",
+      "line": 71,
+      "kind": "function",
+      "signature": "join_nested_arrays[n_per_register: nat, n_registers: nat, T](arrays: array[array[T, n_per_register], n_registers] @ owned, n_total: nat @ comptime) -> array[T, 'n_total']"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.array.split_nested_array",
+      "source": "guppyalgos/utils/guppy/array.py",
+      "line": 92,
+      "kind": "function",
+      "signature": "split_nested_array[n_total: nat, T](arr_in: array[T, n_total] @ owned, n_per_register: nat @ comptime, n_registers: nat @ comptime) -> array[array[T, 'n_per_register'], 'n_registers']"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.transversal1",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 16,
+      "kind": "function",
+      "signature": "transversal1[n: nat, m: nat](op: Callable[[qubit], None], qs: array[qubit, n], ignore_: array[nat, m]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.transversal1_start_end",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 38,
+      "kind": "function",
+      "signature": "transversal1_start_end[n: nat](op: Callable[[qubit], None], qs: array[qubit, n], start: nat, end: nat) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.transversal1_all",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 59,
+      "kind": "function",
+      "signature": "transversal1_all[n: nat](op: Callable[[qubit], None], qs: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.transversal2",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 72,
+      "kind": "function",
+      "signature": "transversal2[n: nat, m: nat](op: Callable[[qubit, qubit], None], qs0: array[qubit, n], qs1: array[qubit, n], ignore_: array[nat, m]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.traversal2_start_end",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 98,
+      "kind": "function",
+      "signature": "traversal2_start_end[n: nat](op: Callable[[qubit, qubit], None], qs0: array[qubit, n], qs1: array[qubit, n], start: nat, end: nat) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.transversal2_all",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 121,
+      "kind": "function",
+      "signature": "transversal2_all[n: nat](op: Callable[[qubit, qubit], None], qs0: array[qubit, n], qs1: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.transversal",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 146,
+      "kind": "function",
+      "signature": "transversal() -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.qarray",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 165,
+      "kind": "function",
+      "signature": "qarray(n: nat @ comptime) -> 'array[qubit, n]'"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.apply_phase",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 172,
+      "kind": "function",
+      "signature": "apply_phase(q: qubit, theta: angle) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.t_state",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 179,
+      "kind": "function",
+      "signature": "t_state(qubit: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.apply_bitstring",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 209,
+      "kind": "function",
+      "signature": "apply_bitstring() -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.cswap_qubit",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 216,
+      "kind": "function",
+      "signature": "cswap_qubit(c: qubit, t1: qubit, t2: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.cswap_register",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 240,
+      "kind": "function",
+      "signature": "cswap_register[n: nat](c: qubit, t1_reg: array[qubit, n], t2_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.cswap",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 249,
+      "kind": "function",
+      "signature": "cswap() -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.ccswap_qubit",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 262,
+      "kind": "function",
+      "signature": "ccswap_qubit(c0: qubit, c1: qubit, t1: qubit, t2: qubit) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.ccswap_register",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 278,
+      "kind": "function",
+      "signature": "ccswap_register[n: nat](c0: qubit, c1: qubit, t1_reg: array[qubit, n], t2_reg: array[qubit, n]) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.ccswap",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 294,
+      "kind": "function",
+      "signature": "ccswap() -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.gates.cphase",
+      "source": "guppyalgos/utils/guppy/gates.py",
+      "line": 307,
+      "kind": "function",
+      "signature": "cphase(control: qubit, target: qubit, theta: angle) -> None"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.math.get_bit",
+      "source": "guppyalgos/utils/guppy/math.py",
+      "line": 11,
+      "kind": "function",
+      "signature": "get_bit(k: int, i: int) -> bool"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.math.get_bits",
+      "source": "guppyalgos/utils/guppy/math.py",
+      "line": 27,
+      "kind": "function",
+      "signature": "get_bits(k: int, length: nat @ comptime) -> 'array[bool, length]'"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.math.floor",
+      "source": "guppyalgos/utils/guppy/math.py",
+      "line": 43,
+      "kind": "function",
+      "signature": "floor(x: float) -> int"
+    },
+    {
+      "symbol": "guppyalgos.utils.guppy.math.tan",
+      "source": "guppyalgos/utils/guppy/math.py",
+      "line": 61,
+      "kind": "function",
+      "signature": "tan(x: float) -> float"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.analyze_qubit_pauli_operator",
+      "source": "guppyalgos/utils/python/analysis.py",
+      "line": 25,
+      "kind": "function",
+      "signature": "analyze_qubit_pauli_operator(ham_op: zqp.RealTermSum, time_step: float, prepared_state: NDArray[np.complex128] | None=None, little_endian: bool=True) -> pd.DataFrame"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.dominant_trotter_phase",
+      "source": "guppyalgos/utils/python/analysis.py",
+      "line": 86,
+      "kind": "function",
+      "signature": "dominant_trotter_phase(analysis: pd.DataFrame) -> tuple[float, float]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.measurement_dataframe",
+      "source": "guppyalgos/utils/python/analysis.py",
+      "line": 92,
+      "kind": "function",
+      "signature": "measurement_dataframe(result_counter: Mapping[str, int], int_bits: int=1) -> pd.DataFrame"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.dominant_measured_phase",
+      "source": "guppyalgos/utils/python/analysis.py",
+      "line": 115,
+      "kind": "function",
+      "signature": "dominant_measured_phase(result_counter: Mapping[str, int], int_bits: int=1) -> tuple[str, int, float]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.FunctionParity",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 25,
+      "kind": "class",
+      "signature": "FunctionParity",
+      "methods": [],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.ChebyshevPolynomial",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 33,
+      "kind": "class",
+      "signature": "ChebyshevPolynomial",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self, fun: Callable[[NDArray[np.float64]], NDArray[np.float64]], degree: int, rtol: float=0.001)",
+          "decorators": []
+        },
+        {
+          "name": "coeffs",
+          "kind": "property",
+          "signature": "coeffs(self) -> NDArray[np.float64]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "norm",
+          "kind": "property",
+          "signature": "norm(self) -> np.float64",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "degree",
+          "kind": "property",
+          "signature": "degree(self) -> int",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "parity",
+          "kind": "property",
+          "signature": "parity(self) -> FunctionParity",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "roots",
+          "kind": "property",
+          "signature": "roots(self) -> NDArray[np.float64]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "extrema",
+          "kind": "property",
+          "signature": "extrema(self) -> NDArray[np.float64]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "fun",
+          "kind": "property",
+          "signature": "fun(self) -> Callable[[NDArray[np.float64]], NDArray[np.float64]]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "error",
+          "kind": "property",
+          "signature": "error(self) -> np.float64",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.BaseCompilePhases",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 152,
+      "kind": "class",
+      "signature": "BaseCompilePhases",
+      "methods": [],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.CompilerPhasesNumpy",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 198,
+      "kind": "class",
+      "signature": "CompilerPhasesNumpy",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self) -> None",
+          "decorators": []
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.CompilerPhasesNumba",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 228,
+      "kind": "class",
+      "signature": "CompilerPhasesNumba",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self) -> None",
+          "decorators": []
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.QSPAngleFinder",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 269,
+      "kind": "class",
+      "signature": "QSPAngleFinder",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self, d_phi: int, target_polynomial: ChebyshevPolynomial, phi_0: NDArray[np.float64] | None=None, compiler: BaseCompilePhases=CompilerPhasesNumpy())",
+          "decorators": []
+        },
+        {
+          "name": "phi",
+          "kind": "property",
+          "signature": "phi(self) -> Sequence[float]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "target_polynomial",
+          "kind": "property",
+          "signature": "target_polynomial(self) -> ChebyshevPolynomial",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "x_Chebyshev_roots",
+          "kind": "property",
+          "signature": "x_Chebyshev_roots(self) -> NDArray[np.float64]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "fun_vals",
+          "kind": "property",
+          "signature": "fun_vals(self) -> NDArray[np.complex128] | NDArray[np.float64]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "norm",
+          "kind": "property",
+          "signature": "norm(self) -> np.float64",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "compiler",
+          "kind": "property",
+          "signature": "compiler(self) -> BaseCompilePhases",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "opt_error",
+          "kind": "property",
+          "signature": "opt_error(self) -> np.float64",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.qsp_phase_reflection",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 447,
+      "kind": "function",
+      "signature": "qsp_phase_reflection(phi_list: Sequence[float]) -> Sequence[float]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.FourierPolynomial",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 471,
+      "kind": "class",
+      "signature": "FourierPolynomial",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self, coeffs: dict[int, np.complex128], d_max: int | None=None, d_min: int=0, rtol: float=0.001)",
+          "decorators": []
+        },
+        {
+          "name": "coeffs",
+          "kind": "property",
+          "signature": "coeffs(self) -> dict[int, np.complex128]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "coeffs_list",
+          "kind": "property",
+          "signature": "coeffs_list(self) -> NDArray[np.complex128]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "d_max",
+          "kind": "property",
+          "signature": "d_max(self) -> int",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "d_min",
+          "kind": "property",
+          "signature": "d_min(self) -> int",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "norm",
+          "kind": "property",
+          "signature": "norm(self) -> float",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "eval_mat",
+          "kind": "method",
+          "signature": "eval_mat(self, mat: NDArray[np.float64]) -> NDArray[np.complex128]",
+          "decorators": []
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.angle_finder.GQSPAngleFinder",
+      "source": "guppyalgos/utils/python/angle_finder.py",
+      "line": 561,
+      "kind": "class",
+      "signature": "GQSPAngleFinder",
+      "methods": [
+        {
+          "name": "__init__",
+          "kind": "method",
+          "signature": "__init__(self, target_polynomial: FourierPolynomial)",
+          "decorators": []
+        },
+        {
+          "name": "degree",
+          "kind": "property",
+          "signature": "degree(self) -> int",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "target_polynomial",
+          "kind": "property",
+          "signature": "target_polynomial(self) -> FourierPolynomial",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "complementary_polynomial",
+          "kind": "property",
+          "signature": "complementary_polynomial(self) -> FourierPolynomial",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "phase_factors",
+          "kind": "property",
+          "signature": "phase_factors(self) -> NDArray[np.float64]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "G_roots",
+          "kind": "property",
+          "signature": "G_roots(self) -> NDArray[np.complex128]",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "prefactor",
+          "kind": "property",
+          "signature": "prefactor(self) -> np.float64",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "symbol": "guppyalgos.utils.python.binary.int_to_bits",
+      "source": "guppyalgos/utils/python/binary.py",
+      "line": 6,
+      "kind": "function",
+      "signature": "int_to_bits(integer: int, length: int, *, signed=False) -> list[bool]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.binary.bits_to_int",
+      "source": "guppyalgos/utils/python/binary.py",
+      "line": 30,
+      "kind": "function",
+      "signature": "bits_to_int(bits: list[bool], *, signed: bool=False) -> int"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.binary.float_to_fixed_point",
+      "source": "guppyalgos/utils/python/binary.py",
+      "line": 48,
+      "kind": "function",
+      "signature": "float_to_fixed_point(value: float, frac_bits: int, int_bits: int=0) -> list[bool]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.binary.fixed_point_to_float",
+      "source": "guppyalgos/utils/python/binary.py",
+      "line": 83,
+      "kind": "function",
+      "signature": "fixed_point_to_float(bits: Sequence[bool], int_bits: int=0) -> float"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.phase.binary_fraction",
+      "source": "guppyalgos/utils/python/phase.py",
+      "line": 8,
+      "kind": "function",
+      "signature": "binary_fraction(readout: list[bool]) -> float"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.phase.phase_to_energy_qpe",
+      "source": "guppyalgos/utils/python/phase.py",
+      "line": 13,
+      "kind": "function",
+      "signature": "phase_to_energy_qpe(phase: float, total_time: float, phase_wraps: int=0) -> float"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.phase.phase_to_energy_qubitized_qpe",
+      "source": "guppyalgos/utils/python/phase.py",
+      "line": 23,
+      "kind": "function",
+      "signature": "phase_to_energy_qubitized_qpe(phase: float, normalization: float) -> float"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.phase.phase_distance_mod_2",
+      "source": "guppyalgos/utils/python/phase.py",
+      "line": 28,
+      "kind": "function",
+      "signature": "phase_distance_mod_2(phase_a: float, phase_b: float) -> float"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.trotter.trotter_step_matrix",
+      "source": "guppyalgos/utils/python/trotter.py",
+      "line": 16,
+      "kind": "function",
+      "signature": "trotter_step_matrix(ham_op: zqp.RealTermSum, time_step: float, little_endian: bool=True) -> NDArray[np.complex128]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.trotter.trotterized_eigenphases",
+      "source": "guppyalgos/utils/python/trotter.py",
+      "line": 51,
+      "kind": "function",
+      "signature": "trotterized_eigenphases(ham_op: zqp.RealTermSum, time_step: float, little_endian: bool=True) -> tuple[NDArray[np.float64], NDArray[np.complex128]]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.trotter.dominant_trotterized_eigenphase",
+      "source": "guppyalgos/utils/python/trotter.py",
+      "line": 78,
+      "kind": "function",
+      "signature": "dominant_trotterized_eigenphase(ham_op: zqp.RealTermSum, time_step: float, prepared_state: NDArray[np.complex128], little_endian: bool=True) -> tuple[float, float]"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.warnings.QuantumEfficiencyWarning",
+      "source": "guppyalgos/utils/python/warnings.py",
+      "line": 4,
+      "kind": "class",
+      "signature": "QuantumEfficiencyWarning",
+      "methods": [],
+      "fields": []
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "guppyalgos.algorithms.amplitude_amplification.qae.prepare_and_measure",
+      "source": "guppyalgos/algorithms/amplitude_amplification/qae/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.amplitude_amplification.qae.prepare_and_measure_once",
+      "source": "guppyalgos/algorithms/amplitude_amplification/qae/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.LCU",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.LCUCntrl",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.LCUData",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.build_cntrl_single_cntrl_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.build_cntrl_unary_iteration_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.build_double_cntrl_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.build_single_cntrl_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.lcu.build_unary_iteration_select",
+      "source": "guppyalgos/algorithms/block_encoding/lcu/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.qsvt.QSVT",
+      "source": "guppyalgos/algorithms/block_encoding/qsvt/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.qubitization.Qubitization",
+      "source": "guppyalgos/algorithms/block_encoding/qubitization/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.qubitization.QubitizationCntrl",
+      "source": "guppyalgos/algorithms/block_encoding/qubitization/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.SelectTHCCntrl",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.SelectTHCCntrlRegs",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.THCData",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.THCParameters",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.THCPreparedTerm",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.THCWalkTargetRegs",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.build_select_data",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.build_thc_alias_terms",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.build_thc_lcu_data",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.encode_combined_givens_rotations",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.encode_givens_rotations",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.generate_thc_parameters",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.load_select_registers",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.block_encoding.thc.validate_thc_parameters",
+      "source": "guppyalgos/algorithms/block_encoding/thc/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.QubitizationRegs",
+      "source": "guppyalgos/algorithms/phase_estimation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.canonical_phase_estimation",
+      "source": "guppyalgos/algorithms/phase_estimation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.hadamard_test",
+      "source": "guppyalgos/algorithms/phase_estimation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.iqpe",
+      "source": "guppyalgos/algorithms/phase_estimation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.qpe",
+      "source": "guppyalgos/algorithms/phase_estimation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.phase_estimation.qubitized_power_oracle",
+      "source": "guppyalgos/algorithms/phase_estimation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.SelectRotator",
+      "source": "guppyalgos/algorithms/select/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.build_cntrl_select_unary_from_data",
+      "source": "guppyalgos/algorithms/select/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.build_select_unary_from_data",
+      "source": "guppyalgos/algorithms/select/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.get_index_bools",
+      "source": "guppyalgos/algorithms/select/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.select_unary_iteration",
+      "source": "guppyalgos/algorithms/select/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.accumulator.accumulator_unary_iteration",
+      "source": "guppyalgos/algorithms/select/accumulator/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.accumulator.guarded_accumulator_unary_iteration",
+      "source": "guppyalgos/algorithms/select/accumulator/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.qrom.qrom_measure_uncompute",
+      "source": "guppyalgos/algorithms/select/qrom/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.qrom.qrom_unary_iteration",
+      "source": "guppyalgos/algorithms/select/qrom/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.select.selectswap.selectswap",
+      "source": "guppyalgos/algorithms/select/selectswap/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.multiplexor_prep",
+      "source": "guppyalgos/algorithms/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.AliasSamplingRegs",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.alias_samp_prep",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.alias_sampling.discard_alias_sampling_garbage",
+      "source": "guppyalgos/algorithms/state_preparation/alias_sampling/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.diagonal.diagonal_unitary_walsh",
+      "source": "guppyalgos/algorithms/state_preparation/diagonal/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.state_preparation.diagonal.fast_walsh_hadamard_transform",
+      "source": "guppyalgos/algorithms/state_preparation/diagonal/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.cntrl_trotter_first_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.cntrl_trotter_from_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.cntrl_trotter_higher_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.ham_sim_trotter",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.scale_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.suzuki_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_first_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_from_sequence",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.algorithms.time_evolution.trotter.trotter_higher_order",
+      "source": "guppyalgos/algorithms/time_evolution/trotter/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_cuccaro_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_cuccaro_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_gidney_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.adder_ripple_gidney_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_cuccaro_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_cuccaro_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_gidney_carry_out_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_adder_ripple_gidney_mod_dagger",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_multiplier_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_multiplier_ripple_gidney_mod_in_place",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_subtractor_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_subtractor_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_subtractor_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.cntrl_subtractor_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.compute_and",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.exponentiator_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier_ripple_gidney_mod_in_place",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor_ripple_cuccaro_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor_ripple_cuccaro_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor_ripple_gidney_carry_out",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.subtractor_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.uncompute_and",
+      "source": "guppyalgos/primitives/arithmetic/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.comparator.comparator_ripple_cuccaro",
+      "source": "guppyalgos/primitives/arithmetic/comparator/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.comparator.comparator_vandaele",
+      "source": "guppyalgos/primitives/arithmetic/comparator/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.comparator.partial_comparator_ripple_cuccaro",
+      "source": "guppyalgos/primitives/arithmetic/comparator/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.exponentiator.exponentiator_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/exponentiator/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.cntrl_multiplier_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.cntrl_multiplier_ripple_gidney_mod_in_place",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.multiplier_ripple_gidney_mod",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.arithmetic.multiplier.multiplier_ripple_gidney_mod_in_place",
+      "source": "guppyalgos/primitives/arithmetic/multiplier/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.index_and",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.temp_and_comp_index",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.temp_and_compute",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.temp_and_t_state_compute",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.temp_and_uncomp_index",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.gate_decompositions.and_op.temp_and_uncompute",
+      "source": "guppyalgos/primitives/gate_decompositions/and_op/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.BinaryShotEstimate",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.PauliObservableExpectationEstimate",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.discard_nested_array",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.discard_stack",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.estimate_expectation_from_binary_samples",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.estimate_pauli_observable_expectation_from_binary_samples",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.estimate_pauli_observable_expectation_from_bitstrings",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.iqft_and_measure",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.iqft_dynamic",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.make_direct_measure_pauli",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.make_direct_measure_pauli_simple",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.make_hadamard_test_pauli",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.measure_stack",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.qft_and_measure",
+      "source": "guppyalgos/primitives/measurement/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.PauliObservableExpectationEstimate",
+      "source": "guppyalgos/primitives/measurement/pauli.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.estimate_pauli_observable_expectation_from_binary_samples",
+      "source": "guppyalgos/primitives/measurement/pauli.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.estimate_pauli_observable_expectation_from_bitstrings",
+      "source": "guppyalgos/primitives/measurement/pauli.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.make_direct_measure_pauli",
+      "source": "guppyalgos/primitives/measurement/pauli.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.make_direct_measure_pauli_simple",
+      "source": "guppyalgos/primitives/measurement/pauli.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.pauli.make_hadamard_test_pauli",
+      "source": "guppyalgos/primitives/measurement/pauli.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.stats.BinaryShotEstimate",
+      "source": "guppyalgos/primitives/measurement/stats.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.measurement.stats.estimate_expectation_from_binary_samples",
+      "source": "guppyalgos/primitives/measurement/stats.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_to_cntrl_gate",
+      "source": "guppyalgos/primitives/pauli/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_to_gate",
+      "source": "guppyalgos/primitives/pauli/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_to_z_basis",
+      "source": "guppyalgos/primitives/pauli/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_exp.cntrl_pauli_exp",
+      "source": "guppyalgos/primitives/pauli/pauli_exp/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_exp.pauli_exp",
+      "source": "guppyalgos/primitives/pauli/pauli_exp/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.pauli.pauli_exp.pauli_exp_depth1",
+      "source": "guppyalgos/primitives/pauli/pauli_exp/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.ComparatorBasedRz",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.ConstantComparator",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.ConstantComparatorCascade",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.GivensCascadePhaseGradient",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.GivensRotationPhaseGradient",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.GivensRotationRegisterIncremented",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.QROMRotations",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.RotationAxis",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.RotationAxisX",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.RotationAxisY",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.RotationAxisZ",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.RotationPhaseGradient",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.RotationRegisterIncremented",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.Rotator",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.basis_rotation_implementation",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.comparator_based_rz_cascade",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.dummy_theta_resource_state",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.givens_rotation",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.givens_with_custom_rz",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.n_comparator_based_rz_cascade_ancillas",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.n_constant_comparator_cascade_ancillas",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.qrom_identity",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.rotations.repeat_until_success_rz",
+      "source": "guppyalgos/primitives/rotations/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.Convention",
+      "source": "guppyalgos/primitives/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.basis_rotation_implementation",
+      "source": "guppyalgos/primitives/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.dicke_nk",
+      "source": "guppyalgos/primitives/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.ghz_state",
+      "source": "guppyalgos/primitives/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.phase_gradient",
+      "source": "guppyalgos/primitives/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.u_nk",
+      "source": "guppyalgos/primitives/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.state_preparation.uniform_state",
+      "source": "guppyalgos/primitives/state_preparation/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.equality.equality_test",
+      "source": "guppyalgos/primitives/subroutines/equality/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_basic",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_from_data",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_log",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement_compute",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement_compute_total_qubits",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement_parity",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement_parity_total_qubits",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.fanout.fanout_measurement_uncompute",
+      "source": "guppyalgos/primitives/subroutines/fanout/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.CXLadderLinear",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.CXLadderLog",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.Ladder",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ToffoliLadderLinear",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ToffoliLadderLog",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ccx_v_chain",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.ccx_v_chain_logdepth",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cnx_ladder_logdepth",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.cnx_ladder_logdepth_num_ancilla",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.ladders.log_toffoli_ladder_num_ancilla",
+      "source": "guppyalgos/primitives/subroutines/ladders/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.parity.parity_laqcc",
+      "source": "guppyalgos/primitives/subroutines/parity/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.parity.parity_laqcc_total_qubits",
+      "source": "guppyalgos/primitives/subroutines/parity/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.parity.parity_sequential",
+      "source": "guppyalgos/primitives/subroutines/parity/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.qft.iqft",
+      "source": "guppyalgos/primitives/subroutines/qft/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.qft.qft",
+      "source": "guppyalgos/primitives/subroutines/qft/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.Reflection",
+      "source": "guppyalgos/primitives/subroutines/reflection/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.ReflectionCntrl",
+      "source": "guppyalgos/primitives/subroutines/reflection/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.cntrl_reflection_box",
+      "source": "guppyalgos/primitives/subroutines/reflection/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.reflection.reflection_box",
+      "source": "guppyalgos/primitives/subroutines/reflection/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.swap.swapup_linear",
+      "source": "guppyalgos/primitives/subroutines/swap/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.primitives.subroutines.teleport.quantum_teleportation",
+      "source": "guppyalgos/primitives/subroutines/teleport/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.BaseCompilePhases",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.ChebyshevPolynomial",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.CompilerPhasesNumba",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.CompilerPhasesNumpy",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.FourierPolynomial",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.FunctionParity",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.GQSPAngleFinder",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.QSPAngleFinder",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils._unsafe_array_borrow",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils._unsafe_array_unborrow",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.analyze_qubit_pauli_operator",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.apply_bitstring",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.apply_phase",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.binary_fraction",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.bits_to_int",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.ccswap",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.cphase",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.cswap",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.discard_nested_arrays",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.dominant_measured_phase",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.dominant_trotter_phase",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.dominant_trotterized_eigenphase",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.fixed_point_to_float",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.float_to_fixed_point",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.floor",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.get_bit",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.int_to_bits",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.measurement_dataframe",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.phase_distance_mod_2",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.phase_to_energy_qpe",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.phase_to_energy_qubitized_qpe",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.qarray",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.qsp_phase_reflection",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.t_state",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.tan",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.transversal",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.trotter_step_matrix",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.trotterized_eigenphases",
+      "source": "guppyalgos/utils/__init__.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.analyze_qubit_pauli_operator",
+      "source": "guppyalgos/utils/python/analysis.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.dominant_measured_phase",
+      "source": "guppyalgos/utils/python/analysis.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.dominant_trotter_phase",
+      "source": "guppyalgos/utils/python/analysis.py"
+    },
+    {
+      "symbol": "guppyalgos.utils.python.analysis.measurement_dataframe",
+      "source": "guppyalgos/utils/python/analysis.py"
+    }
+  ]
+}

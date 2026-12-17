@@ -1,0 +1,2 @@
+quantinuum-nexus~=26.2.0
+numpy

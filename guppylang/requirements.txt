@@ -1,0 +1,10 @@
+# Nexus Developer Platform v26.2 requires CPython >=3.12, <3.15
+# (Python 3.14 is not supported on Intel macOS).
+# Provides guppylang==1.2.5, pytket==2.18.5, tket==0.15.18, selene-sim==0.3.8, hugr==0.18.9.
+quantinuum-nexus~=26.2.0
+# Used by examples 01 and 07 for comptime graph construction.
+networkx
+# Optional — only needed for the Qiskit section of examples/12.
+# That section skips itself with a message when these are absent.
+# qiskit
+# pytket-qiskit

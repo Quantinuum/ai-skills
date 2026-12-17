@@ -1,0 +1,7 @@
+# Nexus Developer Platform v26.2 requires CPython >=3.12, <3.15
+# (Python 3.14 is not supported on Intel macOS).
+# Provides guppyalgos==0.2.0, guppylang==1.2.5, selene-sim==0.3.8, and zixy==0.4.6.
+quantinuum-nexus~=26.2.0
+numpy
+scipy
+
